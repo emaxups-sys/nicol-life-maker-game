@@ -1,0 +1,1236 @@
+NICOL LIFE MAKER
+PROMPT MAESTRO DEFINITIVO PARA GOOGLE AI STUDIO — BUILD MODE
+Versión de especificación: 1.0
+Idioma obligatorio del juego: español
+
+======================================================================
+0. INSTRUCCIÓN PRINCIPAL Y FORMA DE TRABAJO
+======================================================================
+
+Lee TODO este documento antes de modificar o crear archivos. Lee también y analiza todas las imágenes y archivos de referencia adjuntos al proyecto y a esta conversación. No te limites a mirar la última imagen. Clasifica cada referencia por su función y conserva un inventario para no duplicar trabajo.
+
+Tu tarea es diseñar e implementar NICOL LIFE MAKER: un simulador de crianza, desarrollo de vida, gestión de calendario, economía, educación, trabajos, exploración, combate por turnos, competencias, relaciones, personalización y finales múltiples. Debe tener la profundidad estructural de un simulador clásico de crianza y progresión inspirado en la experiencia de Princess Maker 2, más una capa moderna de exploración, gestión de vida, mapa, narrativa y continuación adulta. El juego, sus personajes secundarios, sus textos, su música, su interfaz y sus recursos deben ser originales.
+
+No construyas una simple maqueta visual. Construye un videojuego web realmente jugable, con reglas persistentes y sistemas conectados. Un botón no se considera terminado hasta que ejecute una acción real y verificable. Una estadística no es decorativa: debe influir en actividades, resultados, eventos, relaciones, competencias o finales.
+
+Trabaja con autonomía creativa. Deduce los sistemas que falten a partir de este documento y del género del juego. No preguntes por detalles secundarios. Cuando haya varias soluciones razonables, elige la más coherente, documenta la decisión y continúa. Pregunta solo si existe una decisión imprescindible que pueda cambiar sustancialmente el concepto, la seguridad o el funcionamiento del proyecto.
+
+No afirmes que generaste, importaste, recortaste, probaste o guardaste un recurso si no existe realmente. No inventes rutas de archivos, resultados de pruebas ni capacidades de una API. Si una capacidad no está disponible, implementa una alternativa funcional y registra claramente qué recurso o integración queda pendiente.
+
+La prioridad es: 1) juego funcional; 2) sistemas conectados; 3) uso correcto de las imágenes aportadas; 4) producción de recursos que falten; 5) música y sonidos; 6) pulido visual y rendimiento.
+
+======================================================================
+1. IDENTIDAD DEL PROYECTO Y LÍMITES DE ORIGINALIDAD
+======================================================================
+
+Nombre de trabajo: NICOL LIFE MAKER.
+Nombre narrativo alternativo si mejora la presentación: NICOL: CRÓNICAS DE UNA VIDA. Mantén un nombre configurable en un único archivo de constantes.
+
+Género: simulador de vida y crianza, RPG de gestión temporal, novela visual, aventura fantástica y simulación social. El modo principal combina planificación mensual, entrenamiento, trabajos, descanso, acontecimientos, tiendas, viajes, exploración, combates, torneos y evaluación final. El modo posterior a la historia permite continuar la vida adulta y desarrollar relaciones entre personajes adultos.
+
+Inspiración estructural: Princess Maker 2. Reproduce la clase de decisiones estratégicas y el bucle de juego que hacen atractivo ese género: administrar tiempo y dinero, equilibrar atributos y estrés, elegir estudios y trabajos, aprovechar eventos estacionales, explorar zonas, ganar competencias y descubrir finales que reflejen las decisiones tomadas.
+
+LÍMITE DE PROPIEDAD INTELECTUAL: no copies código, sprites, personajes, nombres propios del universo, diálogos, música, mapas, textos, ilustraciones, interfaz exacta ni diseños reconocibles de Princess Maker 2. No extraigas ni reproduzcas sus archivos. Crea personajes, nombres, lugares, historia, balance, gráficos, música y textos originales. Puedes reproducir ideas generales de género y patrones mecánicos, pero la identidad final debe pertenecer a NICOL LIFE MAKER.
+
+El jugador acompaña a Nicol como tutor/guardián responsable durante su crecimiento. Esta relación es familiar, de cuidado y mentoría, nunca romántica ni sexual. Los finales de convivencia con el tutor significan permanecer como familia o vínculo afectivo de hogar, no matrimonio. Toda ruta romántica debe ser exclusivamente entre personajes adultos de 18 años o más, con consentimiento mutuo.
+
+======================================================================
+2. REFERENCIAS VISUALES ADJUNTAS: INVENTARIO, CLASIFICACIÓN Y USO
+======================================================================
+
+Analiza las imágenes adjuntas. Algunas son hojas compuestas con muchas miniaturas, otras son sprites, otras son láminas de diseño o capturas del plan. No supongas que cada imagen es un sprite individual listo para usar.
+
+En la tanda actual pueden aparecer estos archivos:
+- 1000320352.png: hoja chibi/infantil con varias poses y estados de Nicol niña; úsala como referencia de infancia y expresiones infantiles.
+- 1000320353.png: hoja de poses cotidianas infantiles, lectura, dibujo, saludo, timidez, sueño y enfado infantil.
+- 1000320354.png: lámina compuesta grande con identidad de Nicol, expresiones, poses adultas, vestuario, ropa infantil, acciones, chibis, iconos, interfaz de muestra y mini fondos. Es una referencia de diseño general, NO una imagen final que se deba mostrar entera como pantalla ni un spritesheet perfectamente recortado.
+- 1000320355.png: pack compuesto de vestuario adulto, posturas, expresiones, cabello, manos y accesorios. Los elementos de ropa íntima, baño o vestuario sugerente pertenecen solo a Nicol adulta, y nunca a las versiones infantiles o adolescentes.
+- 1000320356.png: lámina de etapas de vida, expresiones, poses, ropa, cabello, gestos, accesorios, interfaz y escenarios. Utilízala como referencia de continuidad visual y estructura de biblioteca, no como una imagen de juego terminada.
+- 1000320368.jpg y 1000320369.jpg: capturas de planificación con fondos, categorías de recursos y cantidades objetivo. Son documentos de referencia; no forman parte de la interfaz jugable.
+
+También puede haber imágenes aportadas o generadas anteriormente con nombres como “Doce escenarios anime llenos de vida”, “Atlas de escenarios y recursos para RPG”, “Hoja de sprites de Nicol estilo anime”, “Pack de sprites de Nicol para novela visual” y “Hoja de poses cotidianas de Nicol”. Si están disponibles en el proyecto, inspecciónalas y clasifícalas. Si el nombre no aparece o el archivo no puede abrirse, no inventes que fue leído: registra que no está disponible y utiliza las demás referencias visibles.
+
+IDENTIDAD DE NICOL:
+- Mantener una identidad reconocible basada en las referencias: cabello negro largo y abundante, ojos oscuros almendrados, cejas definidas, tono de piel medio cálido, rasgos faciales y accesorios característicos en la versión adulta.
+- La versión adulta puede llevar gafas, piercing nasal, aros y cadena cuando corresponda a las referencias.
+- Las versiones infantil y adolescente deben mantener continuidad familiar de rasgos, pero con proporciones y vestuario apropiados a su edad.
+- No mezclar rasgos de diferentes personajes ni alterar aleatoriamente la identidad entre imágenes.
+- No convertir una hoja de referencias con varios retratos en una única textura de personaje si se necesita cambiar expresiones.
+
+CLASIFICACIÓN OBLIGATORIA DE CADA ARCHIVO:
+1. FONDO ESCÉNICO: imagen que ocupa el fondo completo de una ubicación.
+2. MAPA: imagen navegable o mapa general.
+3. TILESET: piezas repetibles para construir mapas por cuadrícula.
+4. SPRITE DE CUERPO COMPLETO: personaje en pose concreta.
+5. RETRATO / EXPRESIÓN: rostro o busto para diálogos.
+6. VESTUARIO / ACCESORIO: prenda o complemento independiente.
+7. OBJETO / PROP: libro, tablet, bolsa, arma, herramienta, mueble, etc.
+8. ICONO DE INTERFAZ: icono de acción, atributo, inventario o menú.
+9. HOJA COMPUESTA: referencia que requiere segmentación manual o semiautomática.
+10. CAPTURA / INFOGRAFÍA: referencia de diseño que nunca debe usarse directamente como arte final.
+
+Crea un archivo de inventario `public/assets/asset-manifest.json` o equivalente. Registra por recurso: id, nombre, tipo, etapa de vida, pose, expresión, outfit, ubicación, dimensiones, formato, transparencia, procedencia, estado (usable, referencia, necesita recorte, necesita limpieza, pendiente) y notas. No declares “transparencia real” solo porque el archivo sea PNG. Inspecciona el canal alfa y comprueba si el patrón de cuadrícula está dibujado dentro de la imagen. Si el fondo está dibujado, intenta limpieza con una herramienta de segmentación disponible; si no existe, deja la imagen como referencia y genera una tarea de recorte. Nunca sustituyas el personaje por una versión genérica sin registrarlo.
+
+Las hojas compuestas deben poder abrirse en una herramienta interna de recorte: seleccionar un rectángulo, previsualizarlo, asignarle categoría y exportarlo como PNG individual. Permite ajuste manual si la detección automática falla. No cortes texto, marcos, etiquetas ni partes anatómicas. Mantén una copia intacta del original.
+
+======================================================================
+3. ETAPAS DE VIDA Y SEGURIDAD DE CONTENIDO
+======================================================================
+
+Para integrar el deseo de incluir los primeros años sin perder el bucle clásico de crianza, la partida debe ofrecer dos comienzos:
+
+MODO HISTORIA COMPLETA:
+- 6 a 9 años: infancia y aprendizaje inicial. Actividades lúdicas, hogar, familia, hábitos, curiosidad y amistades.
+- 10 a 13 años: crecimiento, primeras decisiones de estudio, actividades formativas y descubrimiento de talentos.
+- 14 a 17 años: adolescencia, preparación avanzada, competencias, mayor autonomía, amistades y decisiones de futuro.
+- 18 años: evaluación de vida, profesión, independencia y epílogo.
+- Después del final: opción “Continuar vida adulta” para modo libre, relaciones adultas, profesión, vivienda, viajes y objetivos de largo plazo.
+
+MODO CLÁSICO:
+- Comienza a los 10 años y conserva el ciclo principal de planificación de tres períodos por mes hasta cumplir 18 años. Este modo reproduce la duración y el ritmo de la estructura clásica de Princess Maker 2 de forma original.
+
+Reglas innegociables:
+- Infancia: vestimenta cotidiana, escolar, deportiva, de juego y de dormir apropiada para niños. Actividades infantiles seguras, relaciones familiares y amistades. Nada de sexualización, poses sugestivas, ropa íntima, desnudez, coqueteo romántico ni rutas de citas.
+- Adolescencia: vestuario apropiado y actividades de edad. Relaciones sociales y amistades; no hay escenas sexuales ni rutas románticas adultas.
+- Adultez (18+): se habilitan rutas románticas y de citas entre personajes adultos, con consentimiento. Puede existir vestuario elegante o coqueto no explícito, pero no desnudez explícita ni pornografía.
+- Nunca transferir outfits adultos, expresiones sexualizadas o poses sugerentes a archivos infantiles o adolescentes.
+- No crear relaciones románticas entre Nicol y su tutor/guardián.
+
+======================================================================
+4. ESTRUCTURA CENTRAL DE JUEGO Y BUCLE TEMPORAL
+======================================================================
+
+El calendario es el corazón estratégico del juego.
+
+- 12 meses por año, con cuatro estaciones y fechas de cumpleaños.
+- Cada mes tiene TRES períodos seleccionables: inicio, mitad y final del mes. Cada período permite asignar una actividad principal.
+- El jugador puede planificar los tres períodos, revisar gastos y efectos estimados, cambiar el plan antes de confirmar y después ejecutar el mes.
+- Una vez confirmado, el mes se procesa una sola vez. Impide duplicar recompensas, salarios, eventos o avances si el usuario refresca la página o vuelve atrás.
+- Procesamiento de mes: ejecutar actividades en orden, aplicar cambios de atributos, dinero, energía y estrés, revisar eventos desencadenados, calcular encuentros estacionales, actualizar relaciones, comprobar enfermedad/agotamiento, guardar estado y avanzar calendario.
+- Mostrar vista de calendario con actividad por período, coste, duración, requisito, efecto estimado y alerta de incompatibilidad.
+- Añadir un registro mensual detallado y una pantalla de resumen con cambios positivos y negativos.
+- Permitir revisar el historial de meses anteriores.
+- La dificultad puede ser Relajada, Normal y Desafío, con ajustes de economía, recuperación, tolerancia al estrés y dificultad de combate. No cambiar reglas a mitad de una partida sin advertencia.
+
+El bucle estratégico principal debe ser:
+PLANIFICAR -> EJECUTAR ACTIVIDADES -> COBRAR/PAGAR -> ACTUALIZAR ESTADÍSTICAS -> DESCANSAR/RECUPERARSE -> EVENTOS Y ENCUENTROS -> COMPETENCIAS/AVENTURAS -> CIERRE DE MES -> SIGUIENTE MES.
+
+No obligues a que el jugador elija siempre la actividad más rentable. Las decisiones deben tener costes de oportunidad reales: tiempo dedicado a estudiar no se dedica a trabajar, descansar o explorar.
+
+======================================================================
+5. CREACIÓN DE PARTIDA Y PERFIL DE NICOL
+======================================================================
+
+Pantalla Nueva Partida:
+- Nicol es la protagonista predeterminada y conserva su identidad gráfica oficial.
+- Permitir editar apellido o nombre de familia si se desea, sin cambiar la identidad del sprite.
+- Elegir modo Historia Completa o Modo Clásico.
+- Elegir dificultad.
+- Elegir fecha de cumpleaños de Nicol; debe influir en calendario, eventos y afinidad con un arquetipo protector original.
+- Elegir un signo o guardián simbólico original que otorgue pequeñas ventajas y una escena de presentación.
+- Elegir historia inicial o trasfondo entre varias opciones no deterministas.
+- Mostrar tutorial inicial breve, con posibilidad de saltarlo.
+- Guardar selección y semilla aleatoria para que la partida sea reproducible.
+
+El guardián/tutor es un personaje adulto original que ofrece consejo, organiza el hogar y apoya a Nicol. Debe actuar como figura familiar y de mentoría.
+
+======================================================================
+6. SISTEMA DE ATRIBUTOS, HABILIDADES Y REPUTACIONES
+======================================================================
+
+Separar ATRIBUTOS, HABILIDADES, ESTADOS y REPUTACIONES. No mezclar todas las magnitudes en una lista sin categorías.
+
+Atributos base configurables:
+- Salud.
+- Energía.
+- Fuerza.
+- Resistencia / constitución.
+- Inteligencia.
+- Creatividad.
+- Carisma.
+- Elegancia / refinamiento.
+- Empatía / sensibilidad.
+- Disciplina.
+- Valentía.
+- Moralidad.
+- Fe / afinidad espiritual (si el mundo lo justifica).
+- Estrés.
+- Ánimo.
+- Temperamento.
+
+Habilidades:
+- Lectura y literatura.
+- Ciencias.
+- Matemática.
+- Idiomas.
+- Historia y cultura.
+- Arte y dibujo.
+- Escritura.
+- Música.
+- Danza.
+- Cocina.
+- Orden y tareas domésticas.
+- Conversación.
+- Protocolo.
+- Atletismo.
+- Combate físico.
+- Defensa.
+- Magia.
+- Exploración y supervivencia.
+- Comercio / negociación.
+
+Reputaciones:
+- Académica.
+- Artística.
+- Social.
+- Doméstica.
+- Marcial.
+- Mágica.
+- Aventurera.
+- Profesional.
+
+Los valores deben soportar más de 100 puntos cuando exista progresión avanzada. Usa rangos configurables, por ejemplo 0–999 con umbrales de competencia. Evita el límite rígido 0–100 si hace que las mejoras de alto nivel dejen de funcionar.
+
+Cada actividad debe definir de manera transparente:
+- Requisitos mínimos.
+- Coste monetario.
+- Períodos consumidos.
+- Atributos y habilidades que aumenta.
+- Atributos que puede reducir.
+- Energía consumida.
+- Estrés añadido o reducido.
+- Experiencia acumulada.
+- Posibilidad de fracaso y fórmula de éxito.
+- Evento asociado.
+
+Los aumentos y descensos deben tener límites, redondeo consistente y registro de auditoría. No modificar valores desde componentes UI; usar funciones del motor de juego.
+
+Estados de bienestar:
+- Cansancio.
+- Estrés.
+- Hambre o necesidad de alimentación solo si aporta jugabilidad no invasiva.
+- Salud / enfermedad.
+- Estado de ánimo.
+- Confianza.
+- Motivación.
+
+No castigar la apariencia corporal ni convertir peso, busto u otras medidas físicas en el centro de la progresión. La apariencia es personalización estética, no un sistema de juicio corporal.
+
+======================================================================
+7. EDUCACIÓN, ENTRENAMIENTO Y ACTIVIDADES
+======================================================================
+
+Crear academias, docentes y niveles de aprendizaje. Cursos originales:
+- Ciencias.
+- Literatura y poesía.
+- Matemática.
+- Historia.
+- Idiomas.
+- Estrategia.
+- Protocolo y etiqueta.
+- Dibujo y pintura.
+- Música.
+- Danza.
+- Cocina.
+- Jardinería.
+- Medicina básica / primeros auxilios.
+- Esgrima.
+- Defensa personal.
+- Atletismo.
+- Magia elemental.
+- Exploración y supervivencia.
+
+Cada curso puede tener niveles: inicial, básico, intermedio, avanzado y maestro. Repetir un curso cuesta tiempo y dinero, pero sube experiencia y puede desbloquear retos o maestros. Los cursos pueden mejorar ciertas estadísticas y reducir otras; comunica las consecuencias antes de confirmar.
+
+Actividades de infancia:
+- Jugar en el jardín.
+- Leer cuentos.
+- Dibujar.
+- Música inicial.
+- Manualidades.
+- Ayudar en casa con supervisión.
+- Paseos familiares.
+- Juegos de lógica.
+- Actividades escolares.
+
+Actividades preadolescentes y adolescentes:
+- Estudio, deportes, clubes, arte, música, voluntariado, excursiones, amistades, preparación para concursos.
+
+Actividades adultas:
+- Profesión, formación avanzada, emprendimiento, arte, deporte, viajes, ocio, citas consensuadas con adultos y actividades independientes.
+
+Crear un panel de actividades por categorías con filtros por edad, lugar, coste, requisitos y efecto.
+
+======================================================================
+8. TRABAJO, ECONOMÍA Y PRESUPUESTO
+======================================================================
+
+El juego debe tener economía real y coherente.
+
+Fuentes de ingreso:
+- Asignación inicial o beca.
+- Ayuda familiar o ingreso de hogar.
+- Trabajos apropiados para la edad.
+- Premios de torneos.
+- Venta legal de objetos y materiales.
+- Recompensas de aventura.
+- Salario adulto en modo continuación.
+
+Trabajos por etapa:
+- Infancia: tareas domésticas simbólicas y actividades educativas; no trabajo adulto.
+- Adolescencia: colaboraciones seguras, ayudantías, tutorías supervisadas, reparto local, tienda familiar, huerto y pequeños encargos según edad.
+- Adultez: profesora, bibliotecaria, artista, médica, investigadora, comerciante, cocinera, atleta, guardabosques, exploradora, funcionaria, música, emprendedora y otras carreras.
+
+Cada empleo debe tener:
+- Edad mínima.
+- Requisitos.
+- Pago.
+- Duración.
+- Riesgo o estrés.
+- Habilidad requerida.
+- Experiencia laboral.
+- Ascensos y bonus por continuidad.
+- Eventos y encuentros propios.
+
+El jugador administra:
+- Monedas.
+- Ingresos y gastos.
+- Costes educativos.
+- Ropa y accesorios.
+- Materiales.
+- Armas y armaduras de aventura cuando corresponda.
+- Comida, medicina y objetos de recuperación.
+- Ahorros y recompensas.
+
+No permitir gastos por encima del saldo. Antes de una compra mostrar precio, efecto y si el artículo es compatible con edad, pose y outfit. Crear historial financiero.
+
+======================================================================
+9. DESCANSO, ESTRÉS, SALUD Y VACACIONES
+======================================================================
+
+El cansancio y el estrés tienen consecuencias. El exceso de trabajo o entrenamiento puede provocar bajo rendimiento, rechazo a una actividad, enfermedad o eventos narrativos, pero no debe convertirse en castigo arbitrario.
+
+Recuperación:
+- Tiempo libre.
+- Dormir.
+- Vacaciones.
+- Spa o baños termales para adultos y actividades familiares de bienestar para menores.
+- Paseos por montaña, playa o parque.
+- Conversación con personas de confianza.
+- Comidas y objetos restauradores.
+- Atención médica.
+- Música, lectura y pasatiempos.
+
+Cada recuperación tiene duración, coste y efecto medible.
+
+El sistema debe mostrar alertas antes de programar un mes potencialmente excesivo. Permitir configurar recordatorios y elegir una dificultad más relajada.
+
+======================================================================
+10. CIUDAD, TIENDAS, INVENTARIO Y VESTUARIO
+======================================================================
+
+Construye una ciudad original que pueda recorrerse por un mapa ilustrado y por ubicaciones interiores.
+
+Lugares comerciales y sociales iniciales:
+- Boutique de ropa.
+- Tienda de accesorios.
+- Librería.
+- Tienda general.
+- Mercado / restaurante.
+- Armería.
+- Taller de herrería.
+- Tienda de magia y reliquias.
+- Clínica / hospital.
+- Templo o santuario.
+- Academia.
+- Gremio de aventureros.
+- Cafetería.
+- Salón de música o arte.
+- Parque y plaza.
+
+Cada tienda debe tener inventario, precios, categorías, stock, rotación y compras funcionales. Permitir comparar artículos, comprar, equipar, desequipar, vender cuando corresponda y consultar el historial. Los objetos pueden tener rareza, origen, descripción, peso opcional y efectos.
+
+Vestuario:
+- La apariencia de Nicol debe poder cambiarse sin regenerar todo el personaje.
+- Implementar sistema modular por capas: cuerpo base, cabeza, cabello, expresión, parte superior, parte inferior, calzado, accesorios y objetos sostenidos.
+- Las prendas deben declarar las poses y etapas compatibles.
+- No intentar superponer una prenda incompatible con una pose sentada, de perfil o con brazos cruzados.
+- Para las versiones infantiles y adolescentes: ropa escolar, casual, deportiva, abrigo, pijama, actividades artísticas y ropa de temporada apropiada.
+- Para la versión adulta: ropa profesional, docente, ejecutiva, casual, deportiva, elegante, fantasía, gala, invierno, verano y outfits de ocio adultos no explícitos.
+- Mantener ropa íntima o de baño exclusivamente en el inventario adulto, con tratamiento no explícito y sin escenas sexuales gráficas.
+- Vestuario no debe cambiar la identidad facial ni el tono de piel.
+
+Permitir un probador visual con vista frontal y lateral cuando haya sprites compatibles, preview antes de comprar y confirmación de equipamiento.
+
+======================================================================
+11. SISTEMA DE MAPAS Y EXPLORACIÓN
+======================================================================
+
+El mapa no debe ser una imagen decorativa. El jugador debe poder seleccionar zonas, viajar entre ubicaciones y encontrar actividades, NPC, tiendas, eventos, rutas y puntos secretos.
+
+Crear:
+A) MAPA GENERAL DEL REINO: ciudad central, hogares, academia, parque, bosque, lago, desierto, montañas heladas, costa, templo, ruinas, gremio y zonas de torneo.
+B) MAPA DE CIUDAD: barrios y calles, con edificios seleccionables.
+C) MAPAS DE INTERIOR: tiendas, escuela, hogar, biblioteca, salón, clínica, gremio y palacio.
+D) MAPAS DE AVENTURA: cuadrícula o nodos conectados, con caminos, obstáculos, tesoros, criaturas, puntos de descanso, NPC y salidas.
+
+Regiones de aventura originales que evocan la variedad de un RPG clásico sin copiar sus mapas:
+- Bosque de las Luciérnagas: ruinas, criaturas vegetales, elfos originales, rutas ocultas y materiales naturales.
+- Desierto de Cristal: oasis, cuevas, ruinas, caravanas, criaturas de arena y pactos misteriosos.
+- Lago de los Susurros: islas, zonas acuáticas, sirenas originales, tesoros y zonas de descanso.
+- Glaciares del Norte: ventiscas, cavernas, templos, criaturas de hielo y un jefe legendario.
+- Regiones adicionales desbloqueables: Montañas del Eco, Minas Antiguas, Bosque Nocturno, Islas del Viento, Ciudadela Abandonada y Reino Umbrío.
+
+Exploración:
+- Movimiento mediante clic o teclado.
+- Colisiones y rutas válidas.
+- Niebla de guerra.
+- Coordenadas y puntos de interés.
+- Tiempo y recursos consumidos.
+- Encuentros aleatorios controlados por semilla.
+- Botín, tesoros, cofres y misiones.
+- Campamento y descanso.
+- Decisiones narrativas con consecuencias.
+- Condiciones para retirarse o regresar a la ciudad.
+- Persistencia de zonas descubiertas.
+
+Para infancia, las salidas son excursiones seguras acompañadas, sin combate peligroso. La exploración RPG y las batallas se habilitan según edad, entrenamiento y contexto narrativo.
+
+======================================================================
+12. SISTEMA DE BATALLA Y ENEMIGOS
+======================================================================
+
+Implementa un combate por turnos original, legible y estratégico.
+
+Estadísticas de combate:
+- Puntos de vida (PV).
+- Puntos de magia (PM).
+- Ataque físico.
+- Defensa física.
+- Poder mágico.
+- Resistencia mágica.
+- Precisión.
+- Evasión.
+- Velocidad.
+- Probabilidad de crítico.
+
+Acciones del jugador:
+- Ataque.
+- Defensa.
+- Habilidad técnica.
+- Hechizo.
+- Objeto.
+- Cambiar equipo (cuando las reglas lo permitan).
+- Huir.
+
+Reglas:
+- Orden de turno determinado por velocidad y efectos.
+- Fórmula de daño clara y centralizada.
+- Efectos de estado: quemadura, congelación, veneno, aturdimiento, escudo, silencio y curación.
+- Coste de magia y tiempos de reutilización si aplica.
+- Animaciones de ataque, daño, esquiva, magia, victoria y derrota.
+- Registro de combate y resumen de recompensas.
+- IA básica de enemigos con patrones reconocibles.
+- Dificultad adaptativa opcional, sin hacer trampas invisibles.
+- Guardado seguro antes y después de encuentros importantes.
+
+Enemigos originales por familias:
+- Criaturas de bosque.
+- Bandidos y mercenarios.
+- Elementales.
+- Espíritus guardianes.
+- Criaturas acuáticas.
+- Gólems y autómatas.
+- Bestias del hielo.
+- Espectros y no-muertos.
+- Demonios de fantasía no gráficos.
+- Jefes regionales.
+
+Crear al menos 12 enemigos comunes, 8 élites y 5 jefes como base inicial, ampliables. Cada enemigo necesita sprite o ilustración, animación básica, estadísticas, patrón, botín y entradas de bestiario. No reutilizar personajes de otros juegos.
+
+Escenarios de batalla:
+- Bosque.
+- Ruinas.
+- Desierto.
+- Lago / costa.
+- Glaciar.
+- Cueva.
+- Arena de torneo.
+- Templo.
+- Reino Umbrío.
+
+Cada escenario debe tener fondo independiente, overlays ambientales y música/efectos correspondientes.
+
+======================================================================
+13. TORNEOS, FESTIVALES Y COMPETENCIAS
+======================================================================
+
+Crear festivales estacionales y una gran feria anual original. Incluir competencias distintas con jueces, rivales, puntuación y premios.
+
+Competencias mínimas:
+- Torneo de combate.
+- Duelo mágico.
+- Concurso de pintura.
+- Concurso de cocina.
+- Festival de danza.
+- Olimpiada deportiva.
+- Concurso académico / ciencias.
+- Feria de inventos.
+- Certamen musical.
+- Concurso de artesanía.
+
+Cada competencia debe tener:
+- Requisitos de inscripción.
+- Fase previa o preparación.
+- Presentación de participantes y rivales.
+- Sistema de puntuación según estadísticas y equipo.
+- Animaciones y escenario específico.
+- Clasificación y resultado.
+- Premios monetarios y objetos.
+- Reputación asociada.
+- Consecuencias narrativas.
+- Historial de campeonatos.
+
+Las competencias infantiles deben ser apropiadas a la edad y no violentas. Los torneos de combate se habilitan solo para edades y niveles de entrenamiento adecuados.
+
+Los rivales deben ser personajes originales que evolucionen, recuerden resultados anteriores y puedan convertirse en amigos, compañeros, rivales o aliados.
+
+======================================================================
+14. PERSONAJES SECUNDARIOS Y RELACIONES
+======================================================================
+
+Crea libremente personajes secundarios originales. No esperes a que el usuario dé todos los nombres.
+
+Crear como mínimo:
+- 4 amistades infantiles.
+- 5 compañeros/adolescentes.
+- 4 rivales de competencia.
+- 5 docentes o mentores.
+- 6 personajes de ciudad y tiendas.
+- 8 aventureros/NPC de regiones.
+- 6 posibles rutas románticas adultas.
+- 2 personajes guardianes o mentores adultos.
+
+Cada NPC tendrá:
+- ID estable.
+- Nombre.
+- Edad / etapa vital.
+- Sprite y retrato.
+- Personalidad.
+- Apariencia.
+- Historia y motivaciones.
+- Relaciones con otros NPC.
+- Ubicaciones y horarios.
+- Afinidad y confianza.
+- Memoria de decisiones del jugador.
+- Diálogos y eventos desbloqueables.
+
+Relaciones infantiles y adolescentes: amistad, rivalidad, confianza, colaboración y vínculos familiares; nunca romance.
+
+Relaciones adultas: citas, afinidad, confianza, compatibilidad, límites y compromiso entre adultos de 18+ únicamente. Las decisiones no deben forzar una relación. Implementar consentimiento, rechazo respetuoso y posibilidad de permanecer soltera.
+
+La relación con el tutor/guardián siempre será familiar o de mentoría. Nunca hay ruta romántica con el tutor, guardián, figura parental o persona que haya criado a Nicol.
+
+El motor de diálogos debe soportar ramificaciones y recordar decisiones. No repetir diálogos especiales como si fueran nuevos si el evento ya ocurrió.
+
+======================================================================
+15. EVENTOS, MISIONES Y CADENAS NARRATIVAS
+======================================================================
+
+Motor de eventos por condiciones. Cada evento contiene:
+- ID.
+- Título.
+- Texto en español.
+- Ilustración o sprite.
+- Edad mínima/máxima.
+- Mes/estación/ubicación.
+- Estadísticas y relaciones requeridas.
+- Flags necesarios y prohibidos.
+- Opciones del jugador.
+- Cambios de atributos/dinero/inventario.
+- Efectos de relación.
+- Eventos siguientes.
+- Regla de repetición.
+- Prioridad.
+
+Crear acontecimientos cotidianos, familiares, escolares, sociales, laborales, misteriosos, de aventura y de temporada.
+
+Cadenas narrativas con consecuencias a largo plazo: amistad, rivalidad, descubrimiento de talento, oportunidad de beca, rivalidad académica, enfermedad recuperable, festival, misterio del reino, investigación de ruinas, gremio, romance adulto y dilema moral.
+
+Evitar eventos aleatorios que contradigan la edad, el lugar o el historial. Usar un sistema de flags y una cola de eventos con prioridades.
+
+======================================================================
+16. TIENDAS, OBJETOS, EQUIPO Y COLECCIONABLES
+======================================================================
+
+Categorías:
+- Ropa y accesorios.
+- Libros y material escolar.
+- Instrumentos musicales.
+- Material artístico.
+- Herramientas.
+- Comida y bebidas.
+- Medicina y recuperación.
+- Armas y armaduras de aventura.
+- Objetos mágicos.
+- Regalos.
+- Decoración del hogar.
+- Coleccionables.
+
+Cada objeto tiene descripción, precio, rareza, etapa de uso, requisitos, efectos, icono, ilustración y compatibilidad. Las armas/armaduras se equipan en slots específicos. Los regalos afectan relaciones según preferencias y contexto.
+
+Crear inventario con búsqueda, filtros, orden, vista previa y capacidad configurable. No permitir equipar objetos infantiles en Nicol adulta si no existe variante compatible, ni objetos adultos en las etapas menores.
+
+======================================================================
+17. FINALES, EVALUACIÓN Y EPÍLOGO
+======================================================================
+
+La evaluación final es una de las funciones más importantes. Al llegar a 18 años, no mostrar un mensaje genérico. Crear una evaluación narrativa de la vida de Nicol que se sienta como el cierre de un simulador de crianza.
+
+Evaluar:
+- Atributos finales.
+- Habilidades.
+- Reputaciones.
+- Historial de actividades.
+- Trabajos y ascensos.
+- Victorias en torneos.
+- Aventuras y jefes derrotados.
+- Misiones completadas.
+- Objetos importantes.
+- Relaciones y decisiones.
+- Eventos clave.
+- Moralidad / decisiones éticas.
+- Bienestar, autonomía y confianza.
+
+Crear un motor de finales basado en reglas de prioridad transparentes y datos configurables. No depender de una sola estadística. Debe haber combinaciones y desempates deterministas.
+
+OBJETIVO DE CONTENIDO: desarrollar una biblioteca de al menos 60 finales narrativos originales y ampliar hacia 74 o más cuando el contenido y la coherencia lo permitan. Cada final debe tener título, ilustración, texto de epílogo, profesión/estilo de vida, resumen de causas, recompensas y posibles variantes.
+
+Familias de finales sugeridas:
+- Realeza y gobierno: reina, regente, consejera real, diplomática, ministra, alcaldesa.
+- Academia y ciencia: investigadora, profesora, erudita, médica, inventora, exploradora científica.
+- Arte y cultura: pintora, escritora, música, bailarina, dramaturga, diseñadora.
+- Magia y misticismo: archimaga, guardiana de reliquias, astróloga, sanadora, protectora arcana.
+- Combate y aventura: heroína, caballera, comandante, capitana, cazadora de monstruos, guardabosques, líder del gremio.
+- Comercio y sociedad: empresaria, mercader, dueña de tienda, mecenas, organizadora de eventos.
+- Vida comunitaria y hogar: cocinera, artesana, administradora de hogar, cuidadora comunitaria, jardinera, maestra de oficios.
+- Vida independiente: viajera, aventurera, artista itinerante, investigadora independiente, voluntaria.
+- Caminos sombríos: gobernante del reino umbrío, estratega antagonista, forajida, líder de una facción, hechicera prohibida. Deben ser fantasía y consecuencias narrativas, no explotación sexual.
+- Vida nocturna artística adulta: cantante, intérprete escénica, artista de cabaret o figura del espectáculo, siempre con tratamiento no explícito y solo para adulta.
+- Finales agridulces: vida sencilla, talento no desarrollado, cambio de ciudad, pausa de estudios, necesidad de reconstruir amistades, retiro de la aventura.
+
+No recrear el catálogo exacto de los 74 finales de Princess Maker 2 ni copiar sus textos e ilustraciones. Construye 60–74 finales nuevos, con reglas propias y variedad real.
+
+Relaciones y finales de pareja:
+- Las opciones románticas son solo adultos y consentidas.
+- La ruta de pareja se evalúa por separado de la profesión; una persona puede lograr carrera y relación en paralelo.
+- Opciones: pareja aventurera, artista, noble, estudioso, comerciante u otra persona adulta original.
+- También puede elegir independencia y no casarse.
+- El cierre de convivencia con el tutor es un vínculo familiar y de gratitud, jamás una pareja.
+
+Después del final profesional, mostrar una secuencia retrospectiva: infancia, amistades, competencias, aventuras, hitos, decisiones y relación con los NPC. Añadir una carta final de Nicol con voz coherente con su personalidad.
+
+MODO CONTINUACIÓN ADULTA:
+Permitir continuar jugando tras el primer final para desarrollar carrera, hogar, viajes y relaciones adultas. Los finales iniciales siguen conservados en el historial y pueden actualizarse solo si la historia posterior genera un nuevo final validado.
+
+======================================================================
+18. MODOS OCULTOS, SECRETOS Y HERRAMIENTAS DE PRUEBA
+======================================================================
+
+La inspiración incluye la sensación de descubrir lugares, eventos, objetos y funciones escondidas. En una guía comunitaria antigua de Princess Maker 2 para PC se describe un parámetro de configuración MOPI=1 que habilitaba tiendas de prueba llamadas Beta Shop y Crazy Joe's, con una opción para seleccionar desenlaces. No asumir que ese truco funciona en todas las ediciones ni copiar su código, nombres o contenido. Utiliza la idea general para diseñar un sistema secreto original.
+
+Crear:
+A) ARCHIVO DEL DESTINO: sala secreta desbloqueable al descubrir pistas en diferentes regiones. Permite consultar destinos, ilustraciones y condiciones de finales sin modificar la partida normal.
+B) MODO CRONISTA: modo de prueba protegido por `DEV_MODE`, disponible durante desarrollo. Permite cambiar estadísticas, activar flags, saltar a fechas, disparar eventos, probar combates y previsualizar finales. Nunca se activa por accidente en producción.
+C) CÓDIGOS SECRETOS ORIGINALES: al menos tres códigos descubiertos mediante pistas, por ejemplo para desbloquear galería, modo desafío o un mapa alternativo. Los códigos no deben ser los códigos/flags originales de otro juego.
+D) NEW GAME+: una vez concluida una partida, iniciar otra con galería, bestiario o cosméticos desbloqueados, sin alterar el balance principal salvo que el jugador active un modificador explícito.
+E) RETOS OCULTOS: desafíos de no usar magia, ganar torneo con equipo básico, descubrir todos los cofres, completar una ruta de amistad, desbloquear secretos regionales.
+F) EVENTOS ULTRA-RAROS: encuentros con mercader itinerante, espíritu, criatura única o personaje misterioso, con condiciones documentadas y baja probabilidad controlada.
+
+Todas las herramientas de prueba deben estar separadas de la partida normal. Los cambios de pruebas se realizan en un slot aislado y no contaminan el guardado real.
+
+======================================================================
+19. INTERFAZ Y EXPERIENCIA DE USUARIO
+======================================================================
+
+Dirección visual: anime semi-realista con detalles de novela visual y RPG clásico, interfaz de gestión elegante, legible y moderna. Tomar como inspiración las referencias de interfaz aportadas, sin copiar exactamente una pantalla existente.
+
+Paleta sugerida: violeta, azul noche, marfil, dorado suave y colores estacionales. Mantener contraste suficiente y una jerarquía visual clara.
+
+Pantallas y menús:
+1. Portada / menú principal.
+2. Nueva partida / selección de modo.
+3. Pantalla de hogar con Nicol y estado actual.
+4. Calendario mensual.
+5. Panel de estadísticas.
+6. Menú de educación.
+7. Menú de trabajos.
+8. Menú de actividades.
+9. Mapa de mundo.
+10. Vista de ciudad.
+11. Interior de tienda.
+12. Inventario.
+13. Vestidor.
+14. Relaciones / NPC.
+15. Diálogos.
+16. Agenda y eventos.
+17. Escena de competencia.
+18. Mapa de aventura.
+19. Combate.
+20. Resumen de aventura.
+21. Bestiario.
+22. Galería de recuerdos.
+23. Configuración.
+24. Guardar/cargar.
+25. Evaluación final.
+26. Galería de finales.
+27. Continuación adulta.
+28. Archivo del Destino / modo secreto.
+
+Layout principal:
+- Área central o izquierda: escenario y sprite de Nicol.
+- Panel lateral: atributos, energía, estrés, dinero, fecha y objetivos.
+- Barra inferior: menú de acciones, texto de diálogo y eventos.
+- Menú de navegación siempre coherente.
+- En móviles, convertir paneles a pestañas o paneles plegables; no comprimir todos los controles en una fila ilegible.
+
+Mostrar tooltip, explicación de los efectos, confirmación de acciones costosas, advertencias de incompatibilidad, accesibilidad de teclado y soporte táctil.
+
+Toda la interfaz, texto de botones, diálogos, tutoriales, mensajes de error, descripciones, nombres de atributos y subtítulos deben estar en español. No dejar textos visibles en inglés. Los nombres internos de variables pueden estar en inglés.
+
+======================================================================
+20. SPRITES, ANIMACIONES Y PLAN DE RECURSOS
+======================================================================
+
+Utiliza lo que ya existe antes de generar más. Las cifras de este apartado son OBJETIVOS DE PRODUCCIÓN, no archivos que debas dar por existentes.
+
+Objetivos iniciales de biblioteca:
+- Poses adultas: 12.
+- Expresiones adultas: 16.
+- Poses infantiles: 12.
+- Expresiones infantiles: 12.
+- Poses adolescentes: 10.
+- Expresiones adolescentes: 12.
+- Conjuntos de ropa adulta: 12.
+- Conjuntos de ropa infantil: 10.
+- Conjuntos de ropa adolescente: 10.
+- Peinados y accesorios: 20.
+- Gestos de manos: 16.
+- Objetos interactivos: 24.
+- Escenarios: mínimo 15 principales.
+- Iconos de interfaz: 40.
+- Familias de animación chibi: 8.
+
+Poses adultas de Nicol: neutral, explicando, señalando, saludando, mano en cintura, brazos cruzados, sosteniendo tablet, leyendo, sentada, caminando, celebrando y pensando. Se pueden añadir poses coquetas elegantes y seguras para escenas adultas, siempre no explícitas.
+
+Expresiones adultas: neutral, alegría, sonrisa, risa, tristeza, preocupación, sorpresa, enfado, frustración, curiosidad, timidez, seguridad, cansancio, concentración, coqueteo leve y determinación.
+
+Poses infantiles: neutral, saludo, alegría, timidez, lectura, dibujo, juego, curiosidad, sueño, sorpresa, enfado infantil y celebración. Ropa infantil apropiada.
+
+Poses adolescentes: estudio, deporte, instrumento musical, conversación, amistad, frustración académica, orgullo, sorpresa, competencia y paseo. Ropa adolescente apropiada y sin sexualización.
+
+Vestuario adulto por grupos: docente/profesional, ejecutiva, casual urbano, deportivo, elegante, gala, fantasía, invierno, verano, ropa de casa, evento artístico y atuendo de aventura. Variantes de color pueden derivarse del mismo diseño solo si no altera el material o el render.
+
+Vestuario infantil: uniforme escolar apropiado, ropa casual, deportiva, abrigo, pijama, vestido de celebración, ropa de paseo, ropa de lluvia, ropa de verano y vestuario de actividad artística.
+
+Vestuario adolescente: uniforme, casual, deportivo, abrigo, ropa de estudio, ropa de evento escolar, verano, invierno, ropa artística y ropa de paseo.
+
+Escenarios principales (mínimo 15): hogar/dormitorio, sala, cocina, jardín, aula, biblioteca, laboratorio, taller artístico, gimnasio, plaza central, calle comercial, parque, cafetería, academia, tienda general, boutique, armería, clínica, templo, gremio, festival, playa/costa, bosque, lago, desierto, glaciares, ruinas y arena de torneo. Algunas ubicaciones pueden compartir fondos con variaciones de clima y hora del día.
+
+Objetos interactivos: cama, escritorio, estantería, libros, cuaderno, lápiz, pincel, instrumento, tablet, teléfono, bolsa, planta, puerta, cofre, mesa, silla, banco, lámpara, cartel, fuente, herramienta, arma, armadura y objetos de misión.
+
+Mapas: mapa del reino, mapa de ciudad, mapas de interiores, mapas de cuatro regiones de aventura y mapas desbloqueables. Crear versiones legibles con puntos de interés y rutas.
+
+Enemigos: al menos 12 comunes, 8 de élite y 5 jefes.
+
+NPC: retratos, bustos, sprites completos, expresiones y poses coherentes. Mantener IDs estables.
+
+No intentes generar todo como una sola megahoja. Produce recursos por categoría en lotes controlables, con cada elemento exportable. Si una hoja de sprites compuesta sirve como referencia, recórtala y valida cada región antes de usarla. Mantén hojas originales intactas.
+
+======================================================================
+21. MAPAS, ESCENARIOS, LUZ, ESTACIONES Y CLIMA
+======================================================================
+
+Crear cada fondo como archivo independiente y en resolución suficiente para pantalla grande. No incrustar Nicol dentro del fondo. Dejar zonas de composición para colocar personajes, cajas de diálogo y objetos.
+
+Cada fondo principal debe tener:
+- ID y nombre.
+- Tamaño original.
+- Punto de cámara o zona de personaje.
+- Capas de primer plano/medio/fondo si es posible.
+- Puntos para colocar objetos.
+- Día y noche.
+- Estaciones o variantes de clima cuando tenga sentido.
+
+No se necesitan cuatro ilustraciones completas para cada mínima variación. Usa overlays y capas de clima, luces y partículas cuando sea coherente, evitando que una capa tape elementos interactivos.
+
+Efectos: lluvia, nieve, viento, hojas, partículas mágicas, luciérnagas, polvo, rayos solares, luces de festival, agua, fuegos artificiales. Utiliza animaciones ligeras y limita partículas en dispositivos de baja potencia.
+
+======================================================================
+22. AUDIO, MÚSICA Y SONIDO: GENERACIÓN ORIGINAL CON LYRIA
+======================================================================
+
+El juego debe tener una identidad sonora propia. No uses canciones comerciales, melodías protegidas ni imitaciones directas de bandas sonoras de otros juegos.
+
+Investiga el catálogo actual de modelos de Google AI Studio/Gemini API antes de implementar generación. A fecha de esta especificación, Google DeepMind describe Lyria 3.5 como modelo de generación musical, disponible en el ecosistema de Google AI Studio y con composiciones que pueden llegar hasta tres minutos. Verifica el identificador y disponibilidad actual en el catálogo de modelos antes de programar. No copies un ID antiguo si el modelo cambió. Si el modelo no está habilitado para la cuenta, ofrece generación mediante la experiencia de audio de AI Studio/Flow Music y permite importar el archivo generado.
+
+Integración:
+- Llamadas a modelos y generación desde el servidor; nunca exponer claves API en el navegador.
+- Usar Secrets de AI Studio para GEMINI_API_KEY u otros secretos necesarios.
+- Mostrar que ciertas generaciones pueden consumir cuota o generar costes; pedir confirmación antes de una tanda grande.
+- Cachear las pistas generadas y no volver a pagar/crear si el recurso ya existe.
+- Guardar metadatos: id, título, prompt, modelo, fecha, duración, estilo, archivo, checksum, licencia/condiciones de uso conocidas y estado.
+- Permitir reproducir, descargar, sustituir y asignar pista a escena.
+- No afirmar que una pista fue generada si solo existe un prompt.
+
+BIBLIOTECA MUSICAL MÍNIMA:
+1. Tema principal del menú.
+2. Tema de hogar / mañana.
+3. Tema de infancia / juegos.
+4. Tema de escuela y estudio.
+5. Tema de biblioteca y concentración.
+6. Tema de ciudad y tiendas.
+7. Tema de parque y naturaleza.
+8. Tema de amistad y encuentros sociales.
+9. Tema de festival y celebración.
+10. Tema de torneo.
+11. Tema de aventura y exploración.
+12. Tema de combate.
+13. Tema de jefe / amenaza.
+14. Tema mágico y misterio.
+15. Tema triste o introspectivo.
+16. Tema de logro / victoria.
+17. Tema de final feliz.
+18. Tema de final agridulce.
+19. Tema de vida adulta / continuidad.
+20. Tema de galería / recuerdos.
+
+Para escenas repetidas, priorizar música instrumental en loop, con principio y final que permitan transición suave. Generar temas completos cortos (60–180 segundos) y versiones de loop cuando sea posible. No usar una canción larga no-loop en una tienda o pantalla que se repite.
+
+PROMPTS MUSICALES ORIGINALES DE REFERENCIA:
+- Menú: “Banda sonora original de fantasía cálida, piano delicado, cuerdas suaves, arpa y campanas sutiles, melodía memorable, sensación de aventura y hogar, instrumental, sin voz, loop limpio”.
+- Infancia: “Música instrumental lúdica y luminosa, pizzicato, flautas, marimba suave, ritmo moderado, inocencia y curiosidad, sin tensión”.
+- Escuela: “Tema instrumental de academia fantástica, piano, cuerdas, clarinete y percusión ligera, ordenado y optimista, apto para loop”.
+- Ciudad: “Instrumental de ciudad de fantasía viva, acordeón suave, guitarra, cuerdas y percusión orgánica, movimiento amable”.
+- Parque: “Paisaje sonoro musical de naturaleza, flautas aireadas, arpa, cuerdas y pads cálidos, tempo tranquilo”.
+- Festival: “Música festiva original de fantasía, metales brillantes, tambores, flautas y cuerdas, sensación de feria, fuegos artificiales y celebración”.
+- Aventura: “Música de exploración RPG, percusión orgánica, cuerdas pulsantes, flautas y motivos heroicos, tensión moderada”.
+- Combate: “Tema de batalla fantástico por turnos, percusión firme, cuerdas rítmicas, metales y melodía heroica, intenso pero no oscuro en exceso”.
+- Reino Umbrío: “Fantasía oscura original, coro etéreo no lírico, contrabajos, campanas lejanas y texturas misteriosas, sin imitar ninguna obra”.
+- Final: “Tema emotivo de cierre, piano y cuerdas, crecimiento, recuerdos, esperanza y futuro, melodía original con resolución clara”.
+
+EFECTOS SONOROS:
+- Clic de menú.
+- Confirmar/cancelar.
+- Pasar página.
+- Abrir/cerrar puerta.
+- Pasos según superficie.
+- Campana escolar.
+- Lápiz, papel, pincel y libro.
+- Monedas y compra.
+- Recompensa.
+- Subida de nivel.
+- Golpe, bloqueo, esquiva, magia, curación y victoria.
+- Lluvia, viento, pájaros, agua, fuego y ambiente de tienda.
+- Fuegos artificiales y aplausos.
+
+Lyria es principalmente música. Para sonidos ambientales puntuales, utiliza una herramienta de generación de audio apropiada si está disponible; en caso contrario usa efectos Web Audio originales sencillos o permite importar WAV/OGG. No intentes forzar a Lyria a producir sonidos no musicales si el modelo no lo admite.
+
+DIÁLOGOS CON VOZ:
+- Opcional, nunca obligatorio para jugar.
+- Permitir TTS en español si existe una integración habilitada.
+- Mantener subtítulos siempre visibles.
+- Control de volumen y opción de desactivar voces.
+
+Motor de audio:
+- Volumen separado: música, ambiente, efectos y voz.
+- Fundidos y crossfade entre escenas.
+- Evitar reproducir pistas duplicadas.
+- Respetar autoplay del navegador: reproducir después de interacción del usuario.
+- Precarga de clips cortos y streaming/descarga para pistas largas.
+- Manejar fallos de carga sin bloquear el juego.
+
+======================================================================
+23. SISTEMA DE GENERACIÓN Y PRODUCCIÓN DE IMÁGENES
+======================================================================
+
+Usa las herramientas de generación de imágenes disponibles en Google AI Studio (por ejemplo, el flujo de generación de imágenes que esté habilitado) para crear recursos originales que falten. No confundas generar una vista de referencia con exportar un sprite final.
+
+Flujo de producción de cada lote:
+1. Determinar la categoría.
+2. Revisar lo existente.
+3. Crear brief visual y prompt de imagen original.
+4. Generar pocos elementos por lote para mantener consistencia.
+5. Revisar identidad, anatomía, silueta, manos, transparencia y bordes.
+6. Rechazar duplicados o errores evidentes.
+7. Exportar cada elemento individual y/o hoja ordenada con metadatos.
+8. Segmentar/cortar solo con límites validados.
+9. Actualizar asset-manifest.
+10. Integrar y probar en la escena real.
+
+Para Nicol, mantener una biblia visual: descripción facial, tono de piel, cabello, proporciones por etapa, ojos, marcas, accesorios, ropa base, estilo de línea, paleta y reglas de consistencia.
+
+Para NPC nuevos, diseñar una hoja modelo con vistas y paleta; después generar sprites y expresiones a partir de esa referencia.
+
+Formatos recomendados:
+- PNG RGBA para sprites y objetos con transparencia real.
+- WebP/AVIF para fondos si no requieren alfa y la calidad lo permite.
+- WAV/OGG/MP3 según compatibilidad y necesidad de loop.
+- JSON para metadatos de mapas, eventos, ítems, NPC y manifest.
+
+No mostrar un tablero con patrón cuadriculado como si fuera transparencia. Comprueba que el alfa sea realmente transparente.
+
+======================================================================
+24. ARQUITECTURA TÉCNICA Y STACK
+======================================================================
+
+La entrega inicial será una aplicación web responsive construida en Google AI Studio Build Mode. El entorno actual de Build puede generar frontend React y un runtime Node.js de servidor; confirma la configuración del proyecto y no asumas detalles de runtime que no estén presentes.
+
+Stack preferido:
+- React + TypeScript para interfaz.
+- Vite si el proyecto generado lo utiliza.
+- Phaser 3 para mapas, escenas de aventura, combate y sprites animados; usar React para paneles de gestión, calendario, menús y diálogos.
+- CSS modular o CSS variables para tema.
+- Motor de juego independiente de UI.
+- Node.js backend para llamadas seguras a Gemini/Lyria y servicios.
+- IndexedDB para persistencia local robusta; localStorage solo para preferencias simples.
+- Firebase Authentication y Firestore como opción de sincronización/nube, no como requisito que bloquee la primera partida.
+
+No implementar lógica de negocio directamente en componentes visuales. No meter el juego entero en App.tsx. Separar dominios.
+
+Estructura sugerida:
+/src
+  /app
+  /components
+    /calendar
+    /character
+    /stats
+    /activities
+    /dialogue
+    /map
+    /shops
+    /inventory
+    /wardrobe
+    /relationships
+    /events
+    /battle
+    /tournaments
+    /audio
+  /engine
+    calendarEngine.ts
+    activityEngine.ts
+    statEngine.ts
+    economyEngine.ts
+    stressEngine.ts
+    eventEngine.ts
+    relationshipEngine.ts
+    mapEngine.ts
+    battleEngine.ts
+    tournamentEngine.ts
+    endingEngine.ts
+    progressionEngine.ts
+  /data
+    characters.json
+    activities.json
+    courses.json
+    jobs.json
+    items.json
+    shops.json
+    maps.json
+    enemies.json
+    events.json
+    tournaments.json
+    endings.json
+    audioCatalog.json
+  /assets
+    /characters/nicol/child
+    /characters/nicol/teen
+    /characters/nicol/adult
+    /characters/npc
+    /backgrounds
+    /maps
+    /tilesets
+    /objects
+    /icons
+    /ui
+    /audio/music
+    /audio/sfx
+    /audio/voice
+  /services
+    assetService.ts
+    saveService.ts
+    audioService.ts
+    generationService.ts
+    cloudService.ts
+  /state
+  /styles
+  /tests
+/server
+  /routes
+  /services
+  /config
+
+Ajusta la estructura a la que realmente cree AI Studio, pero conserva la separación conceptual. Si se usa otro bundler o framework, documenta la razón.
+
+======================================================================
+25. MODELO DE DATOS Y PERSISTENCIA
+======================================================================
+
+Definir interfaces TypeScript tipadas.
+
+GameSave debe incluir:
+- saveVersion.
+- id y nombre de partida.
+- createdAt / updatedAt.
+- seed de aleatoriedad.
+- modo y dificultad.
+- fecha, edad, etapa y calendario.
+- stats, skills, reputations, needs.
+- dinero, inventario y equipo.
+- outfits y apariencia seleccionada.
+- amistades, NPC, afinidades y flags.
+- eventos vistos y pendientes.
+- mapas descubiertos y coordenadas.
+- misiones y torneos.
+- historial mensual.
+- finales desbloqueados.
+- configuración de audio y juego.
+
+Funciones:
+- Nueva partida.
+- Guardado automático al cerrar mes y en puntos críticos.
+- Guardado manual.
+- Mínimo 5 slots.
+- Carga con validación.
+- Importar/exportar JSON.
+- Copia de seguridad antes de migrar.
+- Versionado y migraciones.
+- Recuperación ante corrupción.
+
+No perder una partida por refrescar, error de render o cierre accidental. No sobrescribir silenciosamente. Guardar de forma atómica cuando sea posible.
+
+======================================================================
+26. SEGURIDAD, COSTES Y API
+======================================================================
+
+- Nunca incluir API keys en archivos frontend ni variables públicas.
+- Utilizar Secrets/entorno de servidor de AI Studio para la clave de Gemini.
+- Para música de Lyria y generación de imágenes, verificar acceso, modelo, cuotas, precio y restricciones actuales.
+- Crear confirmación de coste antes de generar lotes grandes.
+- Establecer límite por sesión y cachear resultados.
+- No iniciar generación infinita desde useEffect o al montar pantalla.
+- Evitar enviar imágenes personales o datos de usuarios a modelos sin consentimiento.
+- No incluir datos personales reales en la demo.
+- Si se integra Firebase, configurar reglas de acceso y evitar colecciones públicas con partidas privadas.
+- El juego debe seguir funcionando sin conexión a los modelos de generación una vez que sus recursos estén descargados.
+
+======================================================================
+27. PRUEBAS, VALIDACIÓN Y PREVENCIÓN DE BUGS
+======================================================================
+
+Crear pruebas unitarias para:
+- Avance de calendario.
+- Procesamiento de tres períodos.
+- Cálculo de estadísticas.
+- Requisitos y fallos de actividades.
+- Costes y salarios.
+- Recuperación de estrés.
+- Desbloqueo por edad.
+- Eventos condicionados.
+- Relaciones y memoria.
+- Encuentros aleatorios reproducibles.
+- Combate y cálculo de daño.
+- Puntuación de torneos.
+- Condiciones y prioridad de finales.
+- Guardado/carga/migraciones.
+- Compatibilidad de outfits/pose/etapa.
+- Carga de audio y transición de escenas.
+
+Pruebas de integración:
+- Planificar un mes, confirmar, recargar y comprobar que no se duplicó.
+- Comprar outfit y comprobar que se muestra en Nicol.
+- Cambiar expresión sin desplazar cuerpo.
+- Cambiar fondo sin perder NPC ni diálogo.
+- Viajar a una región, combatir y volver con recompensas.
+- Ganar una competencia y actualizar reputación y dinero.
+- Completar una cadena de eventos y verificar flags.
+- Terminar una partida y comprobar el final correcto.
+- Continuar modo adulto sin alterar el epílogo original.
+
+Pruebas manuales en móvil, tablet y escritorio.
+
+No afirmes “sin bugs”. Documenta pruebas ejecutadas y errores pendientes. Corrige errores antes de añadir más sistemas.
+
+======================================================================
+28. PLAN DE IMPLEMENTACIÓN POR FASES
+======================================================================
+
+FASE 0 — ANÁLISIS DEL MATERIAL Y PLAN MAESTRO
+- Lee todas las referencias adjuntas.
+- Crea inventario de recursos y biblia visual.
+- Crea documento de diseño resumido, arquitectura, roadmap y lista de assets faltantes.
+- No vuelvas a generar lo que ya existe salvo que esté defectuoso o no sea utilizable.
+
+FASE 1 — PROTOTIPO JUGABLE CENTRAL
+- Portada y creación de partida.
+- Calendario mensual de tres períodos.
+- Actividades, cursos, trabajo y descanso.
+- Estadísticas, energía, estrés y dinero.
+- Guardado local.
+- Personaje Nicol con una pose y expresiones existentes.
+- Un fondo de hogar y un fondo de aula.
+- Debe poder jugarse un mes completo de principio a fin.
+
+FASE 2 — CRECIMIENTO Y CONTENIDO
+- Edades y etapas.
+- Más cursos, trabajos, actividades, eventos y NPC.
+- Ciudad, tienda, inventario y vestuario.
+- Festivales y competencias.
+
+FASE 3 — MAPA Y AVENTURA
+- Mapa general y mapa de ciudad.
+- Zonas explorables.
+- Combate por turnos.
+- Enemigos, botín y misiones.
+- Escenarios de batalla y bestiario.
+
+FASE 4 — RELACIONES Y NARRATIVA
+- Diálogos ramificados.
+- Amistades y rivales.
+- Rutas adultas de relación y citas.
+- Eventos persistentes.
+- Memoria narrativa.
+
+FASE 5 — FINALES Y SECRETOS
+- Motor de finales.
+- Galería de finales.
+- Epílogos retrospectivos.
+- Archivo del Destino.
+- Modo Cronista de desarrollo.
+- Códigos y retos secretos.
+- Continuación adulta.
+
+FASE 6 — ARTE, MAPAS, SPRITES Y ANIMACIONES
+- Recortar y validar referencias.
+- Generar faltantes en lotes.
+- Integrar poses, expresiones, outfits y NPC.
+- Generar fondos y mapas originales.
+- Añadir clima, efectos y animaciones.
+
+FASE 7 — MÚSICA Y SONIDO
+- Producir biblioteca con Lyria 3.5 cuando esté habilitado.
+- Crear/añadir efectos sonoros.
+- Integrar loops, crossfade y mezclador.
+
+FASE 8 — CONTROL DE CALIDAD Y ENTREGA
+- Ejecutar pruebas.
+- Corregir regresiones.
+- Documentar instalación, guardado, edición de assets y despliegue.
+- Sincronizar con GitHub si el usuario lo solicita.
+
+En cada fase, mantén una versión funcional. No borres lo que ya funciona al ampliar el proyecto.
+
+======================================================================
+29. PRIMERA TAREA QUE DEBES EJECUTAR AL LEER ESTE DOCUMENTO
+======================================================================
+
+No empieces generando 100 sprites al azar.
+
+Primero:
+1. Lee todo el documento.
+2. Inspecciona las imágenes adjuntas y el estado actual del proyecto.
+3. Crea `docs/PROJECT_BIBLE.md` con concepto, etapas de vida, reglas visuales, contenido y límites.
+4. Crea `docs/ASSET_INVENTORY.md` con archivos existentes, uso, calidad, transparencia y necesidades de recorte.
+5. Crea `docs/GAME_DESIGN.md` con sistemas y reglas jugables.
+6. Crea `docs/ROADMAP.md` con fases, dependencias y pruebas.
+7. Define la arquitectura real y comienza FASE 1 con una aplicación jugable.
+
+No devuelvas solo una planificación. Después de documentar, implementa la primera versión funcional dentro del mismo proyecto.
+
+Al finalizar el primer ciclo, informa en español:
+- Qué construiste.
+- Qué archivos creaste.
+- Qué referencias pudiste utilizar.
+- Qué recursos todavía son solo referencias.
+- Qué pruebas ejecutaste.
+- Qué falló o quedó pendiente.
+- Qué debe hacerse a continuación.
+
+======================================================================
+30. PROMPTING DE CONTINUACIÓN Y CONTROL DEL AGENTE
+======================================================================
+
+Cuando el usuario diga “continúa”, retoma desde ROADMAP.md y los archivos existentes. No reinicies el proyecto ni reemplaces la arquitectura.
+
+Cuando diga “genera los sprites faltantes”, revisa ASSET_INVENTORY.md y produce únicamente los recursos pendientes o defectuosos, por lotes pequeños y con consistencia de personaje.
+
+Cuando diga “mejora los mapas”, conserva las coordenadas y conexiones existentes; añade recursos sin romper rutas y eventos.
+
+Cuando diga “añade música”, revisa audioCatalog.json; genera únicamente pistas pendientes y controla costes.
+
+Cuando diga “corrige errores”, reproduce el error, identifica causa, modifica lo mínimo y ejecuta pruebas de regresión.
+
+No hagas cambios destructivos sin respaldo. No cambies el diseño visual principal sin explicar el motivo. No sustituyas a Nicol por personajes genéricos.
+
+======================================================================
+31. REFERENCIAS DE INVESTIGACIÓN Y CRITERIOS DE FIDELIDAD
+======================================================================
+
+La estructura clásica tomada como referencia se ha contrastado con guías y documentación comunitaria de Princess Maker 2. Los elementos que se utilizan como inspiración de diseño son:
+- Desarrollo de la protagonista a lo largo de varios años, con una evaluación final determinada por atributos e historial.
+- Calendario mensual dividido en tres períodos.
+- Alternancia entre educación, trabajos, tiempo libre/descanso y aventura.
+- Trabajos que se desbloquean por edad y progresión.
+- Estadísticas y reputaciones que se afectan mutuamente.
+- Gestión de estrés y recuperación.
+- Festivales y concursos de arte, cocina, danza y combate.
+- Exploración de regiones con tesoros, monstruos y NPC.
+- Múltiples finales profesionales y finales de relación.
+- Eventos y secretos que dependen de condiciones.
+
+Una guía GameFAQs de Princess Maker 2 Refine describe el género como combinación de novela visual, gestión de recursos y RPG; documenta tres períodos por mes y secciones de calendario, atributos, aventura, eventos y finales. Otra guía registra competencias estacionales, trabajos, áreas de aventura y 74 finales en ciertas recopilaciones.
+
+Referencias web consultadas para la investigación de mecánicas:
+1. GameFAQs, Princess Maker 2 Refine Strategy Guide: https://gamefaqs.gamespot.com/pc/197516-princess-maker-2-refine/faqs/72298
+2. GameFAQs, Princess Maker 2 FAQ/Hints and Tips: https://gamefaqs.gamespot.com/pc/562668-princess-maker-2/faqs/9408
+3. Simgrammar, Princess Maker 2 mechanics summary: https://simgrammar.com/game/princess-maker-2/
+4. Steam Community, Princess Maker 2 Refine Guide: https://steamcommunity.com/sharedfiles/filedetails/?id=771709910
+5. Princess Maker Wiki, PM2 overview and endings (community-maintained): https://princessmaker.fandom.com/wiki/Princess_Maker_2
+
+Referencia web oficial de Google AI Studio Build Mode:
+https://ai.google.dev/gemini-api/docs/aistudio-build-mode
+La documentación oficial describe Build Mode como flujo para generar aplicaciones web full-stack con React por defecto y runtime Node.js de servidor; también describe el uso de archivos/prompts y despliegue/sincronización. Confirma siempre la interfaz y capacidades vigentes.
+
+Referencias oficiales de Lyria:
+- Google DeepMind, Lyria: https://deepmind.google/models/lyria/
+- Google DeepMind, Lyria 3 model card: https://deepmind.google/models/model-cards/lyria-3/
+- Google Blog, Build with Lyria 3: https://blog.google/innovation-and-ai/technology/developers-tools/lyria-3-developers/
+- Gemini API pricing/model catalog: https://ai.google.dev/gemini-api/docs/pricing
+
+No trates las guías comunitarias como documentación oficial ni como prueba de que los trucos funcionan en todas las versiones. Usa esos datos para comprender patrones de diseño, no para copiar contenido.
+
+======================================================================
+32. CRITERIO FINAL DE ÉXITO
+======================================================================
+
+El proyecto será satisfactorio cuando NICOL LIFE MAKER sea un juego en español con:
+- Una protagonista reconocible y consistente.
+- Etapas de vida claras y seguras.
+- Planificación temporal estratégica de tres períodos al mes en el modo clásico.
+- Actividades, cursos, trabajos y economía funcionales.
+- Salud, energía, estrés y recuperación con consecuencias.
+- Ciudad, tiendas, inventario y vestuario.
+- Mapas navegables y exploración.
+- Batallas por turnos y enemigos originales.
+- Festivales, competencias y rivales.
+- Personajes secundarios con memoria y relaciones.
+- Rutas románticas solo adultas.
+- Múltiples finales y epílogos personalizados.
+- Modos secretos y herramientas de prueba separadas.
+- Escenarios, mapas, sprites, objetos, iconos y animaciones originales.
+- Música generada/original mediante Lyria si está disponible, efectos sonoros y control de audio.
+- Guardado persistente, rendimiento móvil y pruebas verificables.
+
+Construye algo coherente, profundo y jugable. Prioriza la experiencia completa: que el jugador sienta que Nicol vive, crece, aprende, trabaja, explora, compite, forma vínculos, toma decisiones y llega a un destino que refleja todo lo que hizo durante su vida.
+
+FIN DEL PROMPT MAESTRO

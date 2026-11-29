@@ -1,0 +1,1652 @@
+NICOL LIFE MAKER
+ACTUALIZACIÓN DE PROYECTO v2.0
+PANTALLA APAISADA · INTERFAZ CLÁSICA · FASE 2 COMPLETA · GENERACIÓN NATIVA DE ASSETS · MÚSICA AMBIENTAL LOCAL · SIN API FACTURABLE
+
+FECHA DE ESPECIFICACIÓN: 28/11/2026
+IDIOMA OBLIGATORIO DEL JUEGO: ESPAÑOL
+TIPO DE CAMBIO: ACTUALIZACIÓN INCREMENTAL DEL PROYECTO EXISTENTE
+NO CREAR UN PROYECTO NUEVO. NO REINICIAR. NO ELIMINAR FUNCIONES QUE YA TRABAJAN.
+
+======================================================================
+0. ORDEN DE AUTORIDAD Y OBJETIVO DE ESTA ACTUALIZACIÓN
+======================================================================
+
+Esta especificación amplía el proyecto NICOL LIFE MAKER que ya existe en Google AI Studio Build Mode. No sustituye el proyecto ni vuelve a implementar desde cero lo que ya funciona.
+
+Orden de autoridad:
+1. El código actual y las funciones que ya están probadas.
+2. El informe de estado de AI Studio que acompaña esta actualización.
+3. Las referencias visuales adjuntas en esta conversación.
+4. Este documento de actualización.
+5. La libertad creativa del agente, siempre que no contradiga los puntos anteriores.
+
+OBJETIVO PRINCIPAL:
+Transformar la presentación actual, que se comporta como una página web vertical con tarjetas apiladas y desplazamiento, en un videojuego de simulación de vida de pantalla fija y orientación horizontal, inspirado en la organización visual y el flujo de juego de Princess Maker 2.
+
+La aplicación debe mostrar el escenario, el personaje, los indicadores, el calendario y las acciones en una composición compacta y estable. Las pantallas secundarias deben abrirse como ventanas o paneles superpuestos dentro del mismo espacio de juego. El jugador debe poder abrirlas, seleccionar opciones, cerrarlas y volver al escenario sin desplazarse por una página larga.
+
+La inspiración debe ser reconocible en la estructura jugable: gestión del calendario, tres períodos mensuales, formación, trabajo, descanso, exploración, tiendas, combates, competencias, eventos y finales. La identidad, los personajes, el arte, los textos, el mundo, la interfaz y el código de NICOL LIFE MAKER deben ser originales. No copiar archivos, ilustraciones, nombres protegidos, diálogos ni pantallas exactas del juego de referencia.
+
+======================================================================
+1. ESTADO ACTUAL QUE DEBE CONSERVARSE
+======================================================================
+
+Según el informe de ejecución proporcionado por el usuario, AI Studio ya completó la planificación y una Fase 1 jugable, editó 36 archivos y verificó la compilación, pruebas y persistencia.
+
+La base actual incluye, entre otros:
+
+DOCUMENTACIÓN:
+- docs/PROJECT_BIBLE.md
+- docs/ASSET_INVENTORY.md
+- docs/GAME_DESIGN.md
+- docs/ROADMAP.md
+- public/assets/asset-manifest.json
+
+MOTORES:
+- src/engine/rng.ts
+- src/engine/statEngine.ts
+- src/engine/activityEngine.ts
+- src/engine/economyEngine.ts
+- src/engine/eventEngine.ts
+- src/engine/calendarEngine.ts
+
+DATOS:
+- src/data/activities.ts
+- src/data/items.ts
+- src/data/npcs.ts
+- src/data/events.ts
+- src/data/audioCatalog.json
+
+SERVICIOS:
+- src/services/saveService.ts
+- src/services/audioService.ts
+
+COMPONENTES:
+- TitleScreen.tsx
+- NewGameWizard.tsx
+- TopHudBar.tsx
+- NicolStage.tsx
+- WellbeingSidebar.tsx
+- CalendarPlanner.tsx
+- StatsPanel.tsx
+- ShopInventoryPanel.tsx
+- DiaryRelationsPanel.tsx
+- SaveLoadModal.tsx
+- AudioStudioPanel.tsx
+- App.tsx
+
+ESTADO DE FUNCIONALIDAD INFORMADO:
+- Nueva partida con modos y dificultad.
+- Calendario mensual de tres períodos.
+- Selección y procesamiento de actividades.
+- Atributos, salud, energía, felicidad y estrés.
+- Economía, tienda, inventario y cambio de vestuario.
+- Hogar, diálogos y vínculos con NPC originales.
+- Eventos iniciales.
+- AudioService con efectos sintetizados mediante Web Audio API, ambiente procedural e importación local de MP3/WAV/OGG. Esta actualización exige música ambiental activa por defecto después del primer gesto del usuario, respetando las restricciones de autoplay del navegador.
+- SaveService con IndexedDB, respaldo localStorage, cinco ranuras manuales y exportación/importación JSON.
+- Pruebas unitarias informadas: 6/6 superadas.
+- Compilación y TypeScript informados sin errores.
+- Pruebas de navegador informadas en escritorio y móvil.
+- 41 recursos gráficos individuales recortados e integrados, incluyendo sprites infantiles, variantes de crecimiento, sprites adultos y fondos.
+- Las hojas compuestas y los atlas que no pueden utilizarse como sprites individuales se conservaron como referencia.
+
+IMPORTANTE:
+Este informe es una declaración previa del agente, no una prueba nueva de esta actualización. Vuelve a ejecutar las pruebas después de modificar el layout.
+
+NO BORRAR NI REESCRIBIR SIN NECESIDAD:
+- La lógica de calendario.
+- Los motores de atributos, actividades, economía, eventos y RNG.
+- La persistencia probada.
+- Los datos de NPC, eventos y objetos.
+- Los sprites ya integrados.
+- El sistema de audio local existente.
+- Los documentos del proyecto.
+
+Primero inspecciona el código real. Si algún nombre de archivo cambió, localiza el equivalente existente. No crees duplicados.
+
+======================================================================
+2. ACLARACIÓN SOBRE GUARDADO: NO CREAR MEMORY CARD NUEVA
+======================================================================
+
+El usuario probó la aplicación y confirmó que la partida se conserva al salir y volver a entrar. Por ese motivo:
+
+- NO crear una pantalla nueva llamada Memory Card.
+- NO crear un formato nuevo .nlmcard.
+- NO crear otro sistema paralelo de guardado.
+- NO reemplazar el saveService actual.
+- NO quitar el guardado automático que ya funciona.
+- NO quitar las cinco ranuras manuales actuales si están implementadas.
+- NO quitar exportación/importación JSON si ya existe y funciona.
+- NO duplicar controles de guardar, cargar o respaldar.
+
+Conservar la persistencia actual de IndexedDB y su respaldo localStorage. Verificar que la modificación visual no rompa la persistencia ni la carga de partidas.
+
+La pantalla de guardar/cargar que ya existe puede rediseñarse visualmente para coincidir con las ventanas del juego, pero debe seguir usando el servicio actual.
+
+======================================================================
+3. REFERENCIAS VISUALES: CÓMO INTERPRETAR LAS IMÁGENES
+======================================================================
+
+Las imágenes adjuntas más recientes se dividen en dos grupos:
+
+GRUPO A: PRIMERAS TRES CAPTURAS
+Muestran el estado actual de NICOL LIFE MAKER en AI Studio Preview:
+- Diseño vertical.
+- Tarjetas apiladas.
+- Personaje y diálogo en una columna.
+- Indicadores más abajo.
+- Desplazamiento vertical para llegar a los controles.
+
+Estas imágenes documentan el estado que debe corregirse en la presentación, no el resultado visual deseado.
+
+GRUPO B: CAPTURAS POSTERIORES
+Muestran referencias de Princess Maker 2 y sus distintas pantallas:
+- Escena principal con personaje y paneles de estado.
+- Ventanas de diálogo.
+- Paneles de estadísticas.
+- Programación y calendario.
+- Pantallas de tienda y eventos.
+- Exploración y mapa.
+- Batallas con enemigo, personaje y comandos.
+- Competencias y resultados.
+
+Estas referencias son guías de organización visual y flujo de interacción. No extraigas ni reutilices sus capturas, logotipos, ilustraciones, sprites, personajes ni textos como recursos del juego. Construye una interfaz original que evoque la claridad de un simulador clásico.
+
+======================================================================
+4. REQUISITO ABSOLUTO: ORIENTACIÓN HORIZONTAL
+======================================================================
+
+El juego debe estar diseñado primero para orientación apaisada (landscape).
+
+En teléfono:
+- El área de juego debe ocupar la pantalla disponible en horizontal.
+- Al abrir la aplicación en vertical, mostrar una pantalla sencilla que diga “Girá el dispositivo para jugar” o “Girá el dispositivo para jugar”, con un icono original de rotación.
+- Intentar solicitar orientación horizontal mediante Screen Orientation API solamente después de una interacción del usuario y cuando el navegador lo permita.
+- No asumir que todos los navegadores permiten bloquear la orientación.
+- Si la API no está disponible o falla, mantener la pantalla de aviso y permitir que el usuario gire el dispositivo manualmente.
+- Una vez horizontal, mostrar el juego a pantalla completa sin scroll de página.
+- Añadir un botón visible para pantalla completa cuando el navegador lo permita.
+
+En escritorio:
+- Usar todo el espacio disponible.
+- Mantener composición horizontal.
+- No convertir la interfaz en una página vertical de tarjetas.
+- No añadir desplazamiento vertical del documento.
+
+Implementación:
+- Usar 100dvw y 100dvh cuando estén disponibles, con fallbacks.
+- Aplicar overflow:hidden al documento y al contenedor principal del juego.
+- Evitar que elementos flex/grid tengan min-height:auto o min-width:auto si provocan desbordamientos. Usar min-height:0 y min-width:0 donde corresponda.
+- Usar CSS Grid y Flexbox para regiones fijas.
+- Escalar tamaños con clamp(), unidades relativas y breakpoints de landscape.
+- Medir el viewport con ResizeObserver o mecanismos equivalentes.
+- No usar una lista de tarjetas vertical como estructura primaria del juego.
+- No usar una página larga que requiera scroll para acceder a los controles.
+
+La interfaz puede tener listas internas de objetos o diálogos extensos, pero se deben resolver mediante paginación, pestañas, categorías, filtros o ventanas compactas. No depender del desplazamiento de la página completa.
+
+======================================================================
+5. COMPOSICIÓN DE LA PANTALLA PRINCIPAL
+======================================================================
+
+Construir una pantalla fija inspirada en los simuladores clásicos.
+
+Diseño de referencia recomendado:
+
+A. FRANJA SUPERIOR:
+- Nombre/logo original de NICOL LIFE MAKER.
+- Edad y etapa de Nicol.
+- Año, mes y período actual.
+- Estación y clima cuando corresponda.
+- Dinero disponible.
+- Indicador de evento o notificación.
+- Acceso compacto al menú y ajustes.
+
+B. PANEL LATERAL IZQUIERDO:
+- Bienestar: salud, energía, felicidad y estrés.
+- Atributos principales resumidos.
+- Reputaciones o habilidades importantes.
+- Acceso “Ver estado completo” que abre una ventana, no una nueva página larga.
+
+C. ZONA CENTRAL:
+- Fondo/escenario actual.
+- Nicol en sprite individual, en tamaño legible.
+- Objetos ambientales y NPC cuando corresponda.
+- Diálogo en una ventana en la parte inferior o en una zona del escenario.
+- El personaje debe conservar proporciones; no estirarlo para llenar el espacio.
+- La imagen del escenario no debe cubrir ni ocultar los controles.
+
+D. PANEL LATERAL DERECHO:
+- Acciones principales o información contextual.
+- Menú compacto con iconos y etiquetas:
+  Hogar, Calendario, Estudiar, Trabajar, Actividades, Ciudad/Mapa, Aventura, Tienda, Relaciones, Inventario, Estado y Eventos.
+- Mostrar solo acciones disponibles según edad, lugar y estado.
+- Las opciones no disponibles deben explicar el requisito, no parecer botones rotos.
+
+E. FRANJA INFERIOR:
+- Comandos contextuales para la pantalla actual.
+- Botones claros para confirmar, volver, abrir/cerrar y avanzar.
+- Indicador del estado del juego.
+- Evitar una segunda navegación que duplique el panel lateral.
+
+La distribución puede ajustarse según el tamaño de pantalla, pero todos los elementos esenciales deben permanecer en el viewport horizontal.
+
+======================================================================
+6. VENTANAS, MARCOS Y PANELES HECHOS CON RECURSOS GRÁFICOS
+======================================================================
+
+Sí: las ventanas pueden construirse con sprites gráficos propios.
+
+Implementar un sistema de marcos UI escalables mediante una técnica nine-slice:
+- Esquinas independientes.
+- Bordes repetibles o estirables.
+- Centro con textura o color.
+- Barra superior/título.
+- Botón de cerrar.
+- Estados normal, hover, presionado y deshabilitado.
+- Variantes de ventana pequeña, mediana, grande y diálogo.
+
+Crear recursos UI originales en SVG o PNG local. Los SVG pueden definirse como archivos de proyecto y usarse como assets propios; no son una API externa.
+
+Para conservar las esquinas al cambiar de tamaño:
+- Preferir CSS border-image con slices adecuados, o un componente nine-slice.
+- No estirar un sprite entero si deforma los adornos.
+- No incrustar palabras ni textos dentro de la imagen del marco.
+- Renderizar títulos, descripciones, cifras y botones como texto HTML accesible por encima del marco.
+
+Estética:
+- Marcos ornamentales originales, elegantes y legibles.
+- Paleta ciruela/índigo, dorado suave, madera oscura y crema.
+- Inspiración de interfaz clásica de fantasía y gestión, sin copiar el marco exacto de Princess Maker 2.
+- Contraste suficiente para lectura en móvil horizontal.
+- No usar efectos brillantes o transparencias que dificulten leer.
+
+COMPORTAMIENTO DE LAS VENTANAS:
+- Abrir como overlay dentro del viewport.
+- Tener botón X visible y accesible.
+- Cerrar mediante X, botón “Volver” y tecla Escape cuando corresponda.
+- Mantener una pila ordenada cuando se abren ventanas una sobre otra.
+- No perder el estado del juego al cerrar una ventana.
+- No permitir que una ventana quede fuera de pantalla.
+- Si el contenido es extenso, utilizar páginas, pestañas o secciones.
+- No crear ventanas sin acción real.
+- Gestionar foco de teclado y navegación accesible.
+- En móvil, hacer los controles táctiles suficientemente grandes.
+
+Ventanas previstas:
+- Estado completo.
+- Calendario.
+- Selección de actividad.
+- Tienda.
+- Inventario.
+- Vestuario.
+- Mapa.
+- Aventura.
+- Combate.
+- Competencia.
+- Diálogo/evento.
+- Relaciones.
+- Diario.
+- Guardar/cargar (usar el sistema existente).
+- Opciones.
+
+======================================================================
+7. FLUJO PRINCIPAL DE JUEGO
+======================================================================
+
+Conservar el sistema de calendario de tres períodos mensuales ya implementado.
+
+Cada mes:
+1. El jugador revisa estado y acontecimientos.
+2. Abre el cuaderno/calendario.
+3. Selecciona una actividad para cada uno de los tres períodos.
+4. Ve el coste, la ganancia, el consumo de energía, el estrés y los posibles efectos.
+5. Confirma el plan mensual.
+6. El motor procesa los tres períodos en orden.
+7. Se ejecutan eventos y consecuencias.
+8. Se presenta un resumen compacto en ventana.
+9. El jugador vuelve a la pantalla principal.
+
+No modificar las fórmulas probadas de actividad y atributos sin razón. Mejorar su visualización y conectar los nuevos sistemas con los motores existentes.
+
+En la ventana de calendario:
+- Mostrar los tres períodos horizontalmente.
+- Representar cada bloque con icono, título, coste/ingreso y resumen de efecto.
+- Permitir cambiar una actividad antes de confirmar.
+- Mostrar avisos si la energía es insuficiente, hay saldo insuficiente o se acumula demasiado estrés.
+- Evitar que la pantalla se convierta en un formulario vertical infinito.
+
+======================================================================
+8. MAPA, CIUDAD Y DESPLAZAMIENTO
+======================================================================
+
+Añadir progresivamente un mapa interactivo de Valverde del Alba y regiones cercanas.
+
+El mapa debe ser una pantalla de juego completa dentro del mismo marco apaisado, no una página web larga.
+
+Incluir ubicaciones originales:
+- Casa/hogar.
+- Escuela o academia.
+- Biblioteca.
+- Mercado.
+- Tienda de ropa.
+- Tienda de objetos y equipo.
+- Clínica.
+- Gremio de aventureros.
+- Plaza.
+- Parque.
+- Cafetería o posada.
+- Palacio/centro cívico.
+- Bosque.
+- Lago.
+- Montañas.
+- Ruinas/mazmorra.
+- Arena de competencias.
+- Lugares secretos.
+
+INTERACCIÓN:
+- Mapa con ubicaciones clicables/tocables.
+- Al seleccionar una ubicación, mostrar una ventana con nombre, descripción, servicios, horarios si corresponden, requisitos y botón de viajar/entrar.
+- Conservar la posición y el estado de la partida.
+- Registrar los lugares descubiertos.
+- Bloquear zonas solo mediante requisitos claros.
+- Crear mapas regionales y mapas interiores cuando sea necesario.
+- El mapa puede usar fondo ilustrado más puntos de acceso; para exploración detallada usar tilesets/celdas.
+
+No usar un mapa estático sin interacción.
+
+======================================================================
+9. TIENDAS, INVENTARIO Y VESTUARIO
+======================================================================
+
+La tienda debe presentarse como escenario con comerciante o mostrador ilustrado y una ventana compacta de artículos.
+
+Funciones:
+- Ver categorías.
+- Ver objetos y prendas.
+- Ver descripción, precio, requisitos y efectos.
+- Comprar si hay dinero suficiente.
+- Vender cuando la tienda lo permita.
+- Confirmar compras importantes.
+- Actualizar el inventario real.
+- Reflejar cambios de dinero.
+- Mostrar mensajes cuando falten requisitos.
+
+VESTUARIO:
+- El personaje debe mostrarse con el atuendo actual en la escena.
+- Permitir probar y equipar prendas desde una ventana de vestuario.
+- Separar prendas por etapa de vida.
+- Mantener las reglas de compatibilidad por pose y cuerpo.
+- No permitir ropa adulta a personajes menores.
+- Los sprites modulares deben compartir anclajes y escalas.
+- Si una prenda no tiene variante compatible con una pose, no debe superponerse de forma incorrecta; mostrar la pose alternativa compatible o mantener el atuendo anterior.
+
+Categorías futuras:
+- Diario/casual.
+- Escuela/academia.
+- Deportivo.
+- Trabajo.
+- Formal/eventos.
+- Aventura.
+- Invierno/verano.
+- Fantasía y disfraces.
+- Pijamas apropiados para la etapa.
+- Equipo, armaduras y capas para la etapa adulta.
+
+======================================================================
+10. AVENTURA Y EXPLORACIÓN
+======================================================================
+
+Añadir el modo de aventura inspirado en el componente RPG de Princess Maker 2, pero con regiones, mapas, historia y reglas originales.
+
+La aventura no debe ser un botón decorativo.
+
+ESTRUCTURA:
+- Elegir una región desbloqueada.
+- Revisar requisitos, peligros, recompensas y duración.
+- Preparar equipo, objetos y provisiones.
+- Iniciar expedición.
+- Moverse por un mapa de cuadrícula o mapa por nodos.
+- Descubrir cofres, caminos, NPC, recursos, eventos y enemigos.
+- Poder continuar, retroceder o regresar al hogar.
+- Resolver encuentros.
+- Registrar el resultado en el diario.
+- Actualizar inventario, reputación, experiencia y atributos.
+
+CONTROLES:
+- Tocar/clicar una casilla válida o usar controles de dirección.
+- Mostrar coordenadas/posición y objetivo.
+- Mantener el mapa dentro del viewport.
+- Mostrar panel contextual lateral de exploración.
+- Mostrar botones de acción en la franja inferior.
+- No requerir scroll para moverse por el mapa.
+
+RECURSOS DE EXPLORACIÓN:
+- Bosques.
+- Llanuras.
+- Desierto.
+- Lago.
+- Montañas.
+- Ruinas.
+- Cuevas.
+- Mazmorras.
+- Torres.
+- Zonas encantadas.
+- Regiones secretas.
+
+ELEMENTOS:
+- Terreno.
+- Obstáculos.
+- Puertas.
+- Cofres.
+- Trampas.
+- Recursos.
+- NPC.
+- Enemigos.
+- Puntos de descanso.
+- Salidas.
+
+La dificultad debe depender de la región, el equipo, las habilidades, la energía y la experiencia. No generar encuentros imposibles por error.
+
+======================================================================
+11. SISTEMA DE COMBATE
+======================================================================
+
+Implementar combate por turnos, con interfaz visual propia.
+
+PANTALLA:
+- Escenario de batalla horizontal.
+- Nicol o el equipo aliado a un lado.
+- Enemigo/s al lado opuesto.
+- Barras de vida y energía/maná.
+- Estado de turnos.
+- Ventana de comandos inferior.
+- Registro corto de acciones.
+- Botones claramente diferenciados.
+
+COMANDOS:
+- Atacar.
+- Defender.
+- Habilidad.
+- Magia, cuando esté desbloqueada.
+- Usar objeto.
+- Escapar.
+
+MECÁNICAS:
+- Velocidad o iniciativa.
+- Precisión.
+- Daño.
+- Defensa.
+- Resistencias.
+- Estados alterados.
+- Coste de habilidades.
+- Consumo de objetos.
+- Recompensas.
+- Experiencia.
+- Consecuencias de derrota.
+- Retirada cuando sea posible.
+
+ANIMACIONES:
+- Espera/idle.
+- Preparación.
+- Ataque.
+- Defensa.
+- Daño.
+- Victoria.
+- Derrota.
+- Lanzamiento mágico.
+
+Si una animación no existe, utilizar transición visual breve sin bloquear la partida. No afirmar que hay sprites de batalla si solo existe una imagen estática.
+
+Evitar violencia gráfica explícita. El combate debe conservar una estética fantástica de videojuego.
+
+======================================================================
+12. TORNEOS, CONCURSOS Y FESTIVALES
+======================================================================
+
+Crear competencias periódicas inspiradas en la lógica de concursos del simulador clásico:
+- Combate.
+- Arte.
+- Cocina.
+- Danza.
+- Música.
+- Conocimiento.
+- Deporte.
+- Magia, si corresponde al progreso.
+
+Cada competencia debe tener:
+- Fecha/estación.
+- Requisitos.
+- Inscripción.
+- Rival/es.
+- Atributos y habilidades evaluadas.
+- Equipamiento si corresponde.
+- Sistema de puntuación.
+- Animación o escena de presentación.
+- Resultado.
+- Premios.
+- Reputación.
+- Registro histórico.
+
+Los concursos deben usar estadísticas y habilidades reales. No seleccionar ganadores al azar sin considerar el desarrollo.
+
+Los eventos anuales importantes deben aparecer en el calendario con anticipación.
+
+======================================================================
+13. PERSONAJES SECUNDARIOS, ENCUENTROS Y RELACIONES
+======================================================================
+
+Ampliar la biblioteca de NPC originales:
+- Familiares.
+- Amigos.
+- Profesores.
+- Comerciantes.
+- Mentores.
+- Rivales.
+- Aventureros.
+- Compañeros de competencia.
+- Personajes mágicos.
+- Jefes y antagonistas.
+- Personajes románticos exclusivamente adultos.
+
+Cada NPC importante debe tener:
+- ID estable.
+- Nombre.
+- Edad/etapa.
+- Retrato o sprite.
+- Personalidad.
+- Texto de presentación.
+- Afinidad y confianza.
+- Preferencias.
+- Historial de encuentros.
+- Eventos propios.
+- Condiciones de desbloqueo.
+
+No regenerar personajes cada vez que se carga una pantalla. Los NPC deben conservar identidad, estadísticas e historial.
+
+RELACIONES:
+- En infancia: vínculos familiares, amistad, cooperación y rivalidad apropiada.
+- En adolescencia: amistad, compañerismo y vínculos sociales apropiados.
+- En adultez: permitir rutas románticas entre adultos.
+- Prohibido romance o contenido sexual entre menores y adultos, o con el tutor/figura parental responsable de Nicol.
+- El progreso de relación debe depender de encuentros, diálogo y decisiones.
+
+Los diálogos deben estar íntegramente en español.
+
+======================================================================
+14. EVENTOS, SECRETOS Y MODOS ESPECIALES
+======================================================================
+
+Ampliar el motor de eventos existente.
+
+Eventos:
+- Cumpleaños.
+- Cambios de estación.
+- Festivales.
+- Visitas.
+- Encuentros.
+- Concursos.
+- Hallazgos.
+- Aventuras.
+- Problemas escolares.
+- Oportunidades.
+- Sucesos familiares.
+- Eventos por atributos.
+- Eventos de relación.
+- Eventos de historia.
+
+SECRETOS:
+- Zonas ocultas.
+- NPC especiales.
+- Objetos raros.
+- Misiones ocultas.
+- Escenas alternativas.
+- Desafíos opcionales.
+- Modo Nueva Partida+.
+- Modos de dificultad desbloqueables.
+- Códigos/easter eggs originales.
+- Modo de prueba para desarrollo, desactivado en producción.
+
+Los secretos deben descubrirse mediante condiciones documentadas, no por botones que no hacen nada.
+
+No copiar códigos, trucos, nombres ni contenido interno protegido de Princess Maker 2. Crear secretos propios que cumplan una función equivalente de rejugabilidad.
+
+======================================================================
+15. DESENLACES Y EPÍLOGO
+======================================================================
+
+Al llegar al final de la etapa de desarrollo principal, mostrar un epílogo que resuma la vida de Nicol.
+
+Debe considerar:
+- Atributos.
+- Habilidades.
+- Reputaciones.
+- Profesiones.
+- Trabajos.
+- Logros.
+- Relaciones.
+- Eventos.
+- Decisiones.
+- Aventuras.
+- Torneos.
+- Moral/valores originales del juego.
+- Objetos y logros especiales.
+
+Crear una biblioteca amplia de finales originales, idealmente entre 40 y 74 desenlaces a medida que el contenido crezca. No crear 74 variaciones de texto casi idénticas: cada final debe tener requisitos claros, una narrativa diferenciada y una ilustración/escena si existe recurso.
+
+Arquetipos de finales posibles:
+- Académica.
+- Artista.
+- Investigadora.
+- Profesora.
+- Médica.
+- Artesana.
+- Campeona.
+- Aventurera.
+- Exploradora.
+- Guerrera.
+- Maga.
+- Protectora del reino.
+- Reina.
+- Soberana de un reino oscuro fantástico.
+- Emprendedora.
+- Líder social.
+- Vida independiente.
+- Vida familiar.
+- Vida doméstica elegida libremente.
+- Carrera artística o escénica adulta.
+- Matrimonio con personaje adulto compatible.
+- Continuidad en el hogar familiar por elección, sin romance con el tutor.
+
+Las rutas deben priorizar condiciones acumuladas e historia. No escoger un final solo por el valor más alto de un atributo.
+
+Mostrar una pantalla de epílogo en una ventana grande, con resumen de la trayectoria, recuerdos y decisiones clave. El resultado debe sentirse como la conclusión de años de juego.
+
+======================================================================
+16. LIBERTAD CREATIVA Y PRODUCCIÓN AUTÓNOMA DE RECURSOS
+======================================================================
+
+El agente tiene libertad para ampliar el universo de NICOL LIFE MAKER:
+- Nuevas poses y expresiones de Nicol.
+- Nuevas ropas compatibles.
+- Variantes de cabello.
+- NPC originales.
+- Monstruos y jefes.
+- Armas, armaduras y objetos.
+- Escenarios.
+- Mapas.
+- Fondos de batalla.
+- Fondos de torneos.
+- Elementos ambientales.
+- Iconos.
+- Marcos de ventanas.
+- Animaciones.
+- Eventos y misiones.
+- Música y sonidos, bajo las reglas de coste del apartado 17.
+
+REGLAS TÉCNICAS:
+- No generar todas las imágenes en una sola hoja compuesta como recurso final.
+- Preferir sprites individuales con canal alfa real o atlas técnicos con metadata de cortes.
+- No utilizar patrón de damero dibujado como si fuera transparencia.
+- No utilizar imágenes con texto integrado para elementos de interfaz que deban cambiar de idioma.
+- Mantener identidad y proporciones de Nicol.
+- Separar estrictamente etapas infantiles, adolescentes y adultas.
+- Crear recursos compatibles con poses y anclajes.
+- Registrar recursos en public/assets/asset-manifest.json.
+- Actualizar docs/ASSET_INVENTORY.md.
+- Comprobar rutas, dimensiones, alfa, formatos y compatibilidad.
+
+LIMITACIÓN HONESTA:
+No inventar archivos de imagen que no existan. No afirmar que se generaron sprites si el entorno no tiene una herramienta gratuita de generación de imágenes disponible. Si no hay generador local gratuito, producir recursos vectoriales originales cuando sea adecuado y registrar las imágenes pendientes en el inventario, sin llamar a una API facturable.
+
+======================================================================
+17. AUDIO Y MÚSICA: EXCLUSIVAMENTE SIN API FACTURABLE
+======================================================================
+
+CONDICIÓN ABSOLUTA:
+No utilizar servicios externos que puedan generar cargos por uso.
+
+PROHIBIDO:
+- Gemini Developer API de pago.
+- Lyria API.
+- Imagen API de pago.
+- Servicios de generación de música por API.
+- Servicios de generación de imágenes por API.
+- APIs de voz facturables.
+- Firebase u otros servicios con facturación habilitable para esta aplicación.
+- Cloud Run u otro hosting de pago como requisito del juego.
+- Claves secretas, GEMINI_API_KEY o credenciales de facturación en el código.
+- Compras automáticas de créditos.
+- Auto-reload de créditos.
+- Llamadas de red desde la aplicación para generar recursos.
+
+No llamar a lyria-3.5, lyria-3-clip-preview ni lyria-3-pro-preview desde el código del juego. Según la tabla oficial de precios consultada para esta actualización, Lyria 3.5 vía Gemini API no tiene nivel gratuito publicado y la canción completa figura a USD 0,08 por solicitud. Por tanto, se excluye totalmente de la ejecución del juego.
+
+AUDIO LOCAL:
+Conservar src/services/audioService.ts y src/data/audioCatalog.json. Extenderlos sin servicios externos.
+
+Funciones gratuitas/locales:
+- Web Audio API para efectos sencillos y sonidos generativos.
+- Ambientes procedurales: viento, lluvia, pájaros, agua, fuego, interior, ciudad.
+- Transiciones y mezclas de volumen.
+- Reproducción en bucle.
+- Pausa y reanudación.
+- Control de volumen general y por categoría.
+- Importador local MP3, WAV y OGG.
+- Reproducción de archivos incluidos en public/assets/audio/.
+- Fallback silencioso si falta un archivo.
+- No descargar ni llamar pistas desde URLs externas.
+
+MÚSICA:
+- Crear mediante Web Audio algunas melodías sencillas originales y loops ambientales ligeros usando osciladores, filtros, envolventes, secuenciación local y archivos locales de música libre.
+- No afirmar que una secuencia sintetizada básica es una composición orquestal completa.
+- Para música de mayor calidad, permitir que el usuario genere manualmente pistas desde una interfaz oficial de Google que esté incluida en su plan/uso disponible, descargue los archivos y los importe al proyecto.
+- No activar generación programática desde el juego.
+- No comprar créditos si se agota la cuota incluida.
+- Si la herramienta manual requiere créditos extra o una compra, no utilizarla.
+
+Categorías de audio:
+- Tema principal.
+- Hogar.
+- Escuela/academia.
+- Ciudad.
+- Tienda.
+- Parque/naturaleza.
+- Exploración.
+- Mazmorra.
+- Combate.
+- Competencia.
+- Festival.
+- Evento emotivo.
+- Relaciones adultas.
+- Finales.
+- Menús.
+- Efectos de interfaz.
+- Pasos, puertas, objetos, lluvia, viento, agua, aves y ambiente interior.
+
+Cada pista debe tener metadata: ID, categoría, ruta local, duración si se conoce, volumen, loop y descripción. No dejar rutas rotas.
+
+La aplicación no debe exigir audio para funcionar.
+
+======================================================================
+18. ARQUITECTURA DE LA INTERFAZ Y COMPONENTES
+======================================================================
+
+Reorganizar la interfaz alrededor de un GameViewport fijo.
+
+Componentes sugeridos (adaptar a la estructura existente sin duplicarla):
+- GameViewport
+- GameTopBar
+- MainScenePanel
+- NicolStage
+- LeftStatusPanel
+- RightCommandPanel
+- BottomCommandBar
+- GameWindow
+- NineSliceFrame
+- DialogWindow
+- CalendarWindow
+- ActivityWindow
+- MapWindow
+- ShopWindow
+- AdventureWindow
+- BattleWindow
+- TournamentWindow
+- InventoryWindow
+- WardrobeWindow
+- RelationsWindow
+- SaveLoadModal (el actual)
+- SettingsWindow
+
+No crear una página por sistema si puede ser una ventana/modal sobre el marco de juego.
+
+NAVEGACIÓN:
+- Abrir y cerrar ventanas.
+- Volver al escenario actual.
+- Guardar contexto de la pantalla anterior.
+- Evitar perder selecciones cuando se cierra accidentalmente.
+- Acciones principales en botones visibles.
+- Teclado cuando sea razonable: Escape cierra, Enter confirma cuando esté enfocado, flechas si hay selección de mapa.
+- En móvil usar controles táctiles adecuados.
+
+======================================================================
+19. TECNOLOGÍA Y RESTRICCIONES DE EJECUCIÓN
+======================================================================
+
+Mantener el stack actual del proyecto: React, TypeScript, Vite y el motor existente.
+
+Preferir una aplicación client-side local:
+- React + TypeScript.
+- CSS modular.
+- Canvas/SVG solo cuando se necesite.
+- Web Audio API.
+- IndexedDB/localStorage para la persistencia ya implementada.
+- JSON para datos estáticos.
+- Assets locales dentro de public/assets/.
+
+No agregar servicios externos para:
+- Base de datos.
+- Autenticación.
+- Música.
+- Imágenes.
+- Eventos.
+- Analytics.
+- Chat remoto.
+- Hosting como requisito de ejecución.
+
+No conectar el juego a Internet en tiempo de ejecución. El usuario debe poder jugar desde la aplicación web ya creada, sin que cada acción requiera una solicitud externa.
+
+No desplegar en Cloud Run ni habilitar facturación como parte de esta actualización. La vista previa y el código existente deben seguir funcionando sin configurar un proyecto de facturación.
+
+No agregar dependencias innecesarias. Si se necesita una librería, justificarla y preferir dependencias open-source compatibles que no requieran servicio pagado.
+
+======================================================================
+20. PLAN DE IMPLEMENTACIÓN DE ESTA ACTUALIZACIÓN
+======================================================================
+
+Trabajar en fases. No intentar cambiarlo todo de forma desordenada.
+
+FASE A — AUDITORÍA Y BACKUP INTERNO:
+1. Leer el código actual.
+2. Identificar rutas y componentes reales.
+3. Revisar el SaveService y las pruebas.
+4. Revisar AudioService y AudioCatalog.
+5. Verificar los assets integrados.
+6. Registrar una copia lógica/commit/checkpoint disponible antes de cambios.
+7. No sobrescribir archivos fuente de forma masiva.
+
+FASE B — REDISEÑO HORIZONTAL:
+1. Crear GameViewport de pantalla completa.
+2. Orientación horizontal.
+3. Estado de aviso en portrait.
+4. Distribución superior/lateral/central/inferior.
+5. Quitar el scroll vertical de la página.
+6. Mantener toda la navegación principal dentro del viewport.
+7. Conservar la lógica de juego.
+8. Verificar móvil horizontal y escritorio.
+
+FASE C — SISTEMA DE VENTANAS:
+1. Crear marcos originales nine-slice SVG/PNG.
+2. Implementar GameWindow.
+3. Botón X y cierre con Escape.
+4. Pila de ventanas.
+5. Pestañas/paginación para contenido extenso.
+6. Integrar Calendario, Estado, Tienda, Inventario y Diálogos dentro de las ventanas.
+7. No crear scroll de página.
+
+FASE D — MAPA Y ESCENARIOS:
+1. Crear mapa clicable.
+2. Añadir ubicaciones.
+3. Abrir interiores.
+4. Conectar tiendas, academia, hogar y parque.
+5. Usar fondos existentes.
+6. Añadir assets originales faltantes de manera progresiva.
+
+FASE E — EXPLORACIÓN, COMBATE Y COMPETENCIAS:
+1. Mapa de aventura.
+2. Movimiento.
+3. Encuentros.
+4. Enemigos.
+5. Combate por turnos.
+6. Objetos y recompensas.
+7. Torneos.
+8. Resultados y reputación.
+
+FASE F — FASE 2: PROGRESIÓN Y CONTENIDO:
+1. Sistema de academias y maestrías por disciplina, desde Inicial hasta Maestro.
+2. Comercios dedicados y NPC comerciantes.
+3. Vestuario modular por capas y variantes compatibles por pose.
+4. Festivales de las cuatro estaciones.
+5. Competencias estacionales, puntuaciones y rivales persistentes.
+6. Retratos dedicados para NPC principales.
+7. Catálogo ampliado de objetos y equipamiento.
+8. Ampliación de eventos y diálogos.
+
+FASE G — EXPLORACIÓN Y RPG:
+1. Mapa interactivo de Valverde del Alba.
+2. Regiones, rutas, interiores y puntos de interés.
+3. Exploración por mapas y nodos/cuadrículas.
+4. Bestiario, enemigos y jefes.
+5. Combate por turnos.
+6. Recompensas, equipo y progresión de aventura.
+
+FASE H — CONTENIDO Y PULIDO:
+1. Nuevas poses, expresiones y animaciones.
+2. Escenarios, fondos, objetos ambientales y marcos gráficos adicionales.
+3. Secretos y modos especiales.
+4. Ampliación de finales y epílogos.
+5. Música ambiental local por escena y efectos sonoros.
+6. Pruebas de regresión, accesibilidad y rendimiento.
+
+No detener la implementación por la falta de una ilustración. Utilizar un placeholder claramente identificado cuando un recurso aún no esté disponible, registrar el archivo pendiente y continuar el motor. Si está disponible la generación nativa de imágenes de Build Mode y su uso está dentro de la cuota incluida, generar el recurso y guardarlo como archivo del proyecto.
+
+======================================================================
+21. PRUEBAS Y CRITERIOS DE ACEPTACIÓN
+======================================================================
+
+PRUEBAS DE LAYOUT:
+- Abrir en orientación vertical: mostrar aviso de rotación, sin una página larga de scroll.
+- Girar a horizontal: el juego ocupa la pantalla disponible.
+- En horizontal, todos los controles principales son visibles.
+- No existe scroll vertical del documento.
+- No se corta la zona central ni el personaje.
+- Los paneles laterales se adaptan sin superponerse.
+- Las ventanas se mantienen dentro del viewport.
+- Los marcos no se deforman.
+
+PRUEBAS DE VENTANAS:
+- Abrir calendario.
+- Seleccionar actividad.
+- Cerrar la ventana con X.
+- Volver a abrir y comprobar que no se perdió el estado.
+- Abrir una segunda ventana.
+- Cerrar con Escape.
+- Probar botones táctiles.
+- Confirmar que no aparece scroll del documento.
+
+PRUEBAS DE JUEGO:
+- Crear partida.
+- Planificar tres períodos.
+- Ejecutar el mes.
+- Revisar bienestar y atributos.
+- Comprar un artículo.
+- Revisar inventario.
+- Abrir un diálogo.
+- Navegar al mapa.
+- Abrir y cerrar tienda.
+- Verificar que los datos anteriores no cambian incorrectamente.
+
+PRUEBAS DE PERSISTENCIA:
+- Mantener el SaveService actual.
+- Guardar.
+- Recargar la vista previa.
+- Confirmar que sigue existiendo la partida.
+- Cargar una ranura existente.
+- Probar export/import JSON si ya estaba presente.
+- Confirmar que los cambios de interfaz no dañaron los datos.
+
+PRUEBAS DE AUDIO:
+- Verificar sonidos locales.
+- Verificar silencio y volúmenes.
+- Verificar loop y stop.
+- Importar audio local.
+- No registrar llamadas de red a APIs de audio o música.
+
+PRUEBAS TÉCNICAS:
+- npm run build.
+- tsc --noEmit si está configurado.
+- suite de tests existente.
+- pruebas nuevas de layout y ventanas.
+- revisar consola.
+- comprobar rutas del asset manifest.
+
+No declarar una fase terminada si solo se creó su componente sin verificar la interacción.
+
+======================================================================
+22. ENTREGABLES Y DOCUMENTACIÓN
+======================================================================
+
+Actualizar:
+- docs/PROJECT_BIBLE.md
+- docs/ASSET_INVENTORY.md
+- docs/GAME_DESIGN.md
+- docs/ROADMAP.md
+- public/assets/asset-manifest.json
+
+Añadir documentación de UI:
+- docs/UI_LAYOUT.md
+- docs/WINDOW_SYSTEM.md
+- docs/AUDIO_LOCAL_ONLY.md
+
+En el informe final indicar:
+- Archivos modificados.
+- Componentes conservados.
+- Componentes nuevos.
+- Mecánicas que siguen funcionando.
+- Layout de pantalla horizontal implementado.
+- Ventanas implementadas y probadas.
+- Recursos visuales integrados.
+- Recursos pendientes.
+- Funciones no implementadas todavía.
+- Resultado de build y tests.
+- Confirmación de que no se añadió una Memory Card nueva.
+- Confirmación de que no se añadieron APIs externas facturables, Firebase ni Cloud Run.
+
+======================================================================
+23. INSTRUCCIÓN DE EJECUCIÓN FINAL
+======================================================================
+
+Este documento es una actualización incremental del proyecto actual.
+
+No crear otro proyecto.
+No reiniciar.
+No eliminar el motor de juego.
+No reemplazar a Nicol.
+No borrar los assets existentes.
+No crear Memory Card adicional.
+No integrar APIs externas facturables.
+No convertir la interfaz en una página vertical con scroll.
+
+La prioridad inmediata es transformar la experiencia visual actual en una pantalla de juego horizontal, fija y compacta, con composición de escena, paneles laterales y ventanas gráficas originales, sin romper la Fase 1.
+
+Después completar mapa, tiendas, exploración, batallas, torneos, eventos y contenido adicional de forma progresiva.
+
+Toda la aplicación, interfaz, diálogos, mensajes, menús, nombres de opciones e instrucciones deben estar en español.
+
+Tenés libertad creativa para crear nuevos personajes, enemigos, poses, prendas, mapas, escenarios, objetos, eventos y finales originales. Usá esa libertad de forma organizada y dentro de las restricciones gratuitas/locales de este documento.
+
+No entregues solo un plan: modifica el proyecto, ejecuta las pruebas y deja la vista previa jugable.
+
+FIN DEL DOCUMENTO.
+
+======================================================================
+24. FASE 2 COMPLETA: ACADEMIAS, MAESTRÍAS Y FORMACIÓN
+======================================================================
+
+Esta sección concreta y amplía el siguiente paso señalado en docs/ROADMAP.md. No debe quedarse solamente como una idea de roadmap: debe implementarse como un sistema funcional integrado con calendario, economía, atributos, habilidades, eventos y guardado existentes.
+
+24.1. ACADEMIAS VISITABLES
+Crear una academia principal en Valverde del Alba y, cuando tenga sentido, talleres, escuelas o maestros especializados en otros lugares.
+
+La academia debe tener:
+- Exterior o fondo identificable.
+- Interior o pantalla de aula.
+- NPC profesor/a con retrato.
+- Catálogo de disciplinas.
+- Horarios y costes.
+- Requisitos de acceso.
+- Inscripción.
+- Clases y prácticas.
+- Exámenes.
+- Certificados.
+- Historial académico.
+
+La academia debe ser accesible desde el mapa y desde las acciones de calendario cuando corresponda.
+
+24.2. RANGOS DE MAESTRÍA
+Cada disciplina tendrá progreso independiente y estos rangos:
+1. Inicial.
+2. Básico.
+3. Intermedio.
+4. Avanzado.
+5. Experto.
+6. Maestro.
+
+No usar un único rango global para todas las disciplinas.
+
+Disciplinas iniciales:
+- Estudios generales.
+- Matemática.
+- Literatura.
+- Ciencias.
+- Historia.
+- Idiomas.
+- Arte y pintura.
+- Música.
+- Cocina.
+- Danza.
+- Deportes.
+- Informática.
+- Magia, solo cuando sea desbloqueada.
+- Combate y técnicas de aventura, solo cuando sean desbloqueadas.
+
+24.3. REGLAS DE PROGRESIÓN
+Cada disciplina debe almacenar:
+- ID.
+- Nombre.
+- Rango actual.
+- Experiencia de disciplina.
+- Requisitos del siguiente rango.
+- Coste y duración.
+- Atributos relacionados.
+- Habilidades relacionadas.
+- Examen o prueba de ascenso.
+- Profesor responsable.
+- Recompensas.
+- Certificados.
+- Historial de clases y resultados.
+
+Los ascensos no deben ser automáticos solo por acumular puntos. A partir de ciertos rangos deben requerir una evaluación, trabajo práctico, proyecto, presentación, concurso o examen.
+
+Los beneficios deben tener efectos reales:
+- Mejorar resultados de actividades.
+- Desbloquear cursos superiores.
+- Abrir trabajos.
+- Habilitar concursos.
+- Desbloquear recetas, técnicas, partituras, hechizos u objetos.
+- Mejorar reputación.
+- Abrir opciones de diálogo.
+- Dar acceso a maestros o eventos especiales.
+
+Las pruebas deben calcular el resultado usando atributos y habilidades pertinentes, preparación y dificultad. No decidir el resultado al azar sin relación con el estado de Nicol.
+
+24.4. INTERFAZ
+Crear una ventana de academia dentro del GameViewport horizontal:
+- Lista o cuadrícula compacta de disciplinas.
+- Rango actual.
+- Barra de progreso.
+- Coste.
+- Requisitos.
+- Profesor.
+- Botón de inscribirse/estudiar/rendir examen.
+- Vista de certificados.
+- Avisos claros de requisitos incumplidos.
+
+No crear una página vertical independiente ni romper el sistema de tres períodos mensuales.
+
+======================================================================
+25. FASE 2 COMPLETA: COMERCIOS DEDICADOS DE VALVERDE DEL ALBA
+======================================================================
+
+25.1. RED DE COMERCIOS
+Crear locales diferenciados y visitables:
+- Tienda de ropa y accesorios.
+- Armería y equipamiento de aventura.
+- Herboristería y consumibles.
+- Librería y material académico.
+- Mercado general.
+- Taller de artesanía.
+- Posada/cafetería.
+- Clínica o centro de recuperación.
+- Tienda especial o comercio secreto, desbloqueable.
+
+Cada comercio debe tener:
+- ID y nombre.
+- Ubicación en el mapa.
+- Fondo/escenario propio.
+- Comerciante con personalidad y retrato.
+- Catálogo propio.
+- Categorías.
+- Artículos y precios.
+- Requisitos de edad y progreso.
+- Horario o disponibilidad cuando corresponda.
+- Eventos y artículos estacionales.
+- Interacciones y diálogos.
+
+No reutilizar una misma tienda cambiando únicamente el título. Cada comercio debe tener una función y catálogo coherentes.
+
+25.2. TRANSACCIONES
+Conectar todas las compras al economyEngine y al inventario existentes:
+- Consultar descripción, precio y efectos.
+- Comprar y, cuando corresponda, vender.
+- Confirmar transacciones importantes.
+- Impedir saldo negativo.
+- Actualizar moneda e inventario una sola vez.
+- Registrar el movimiento en el historial económico.
+- Comprobar requisitos por edad, rango, evento y localización.
+- Tratar la falta de stock o disponibilidad de forma coherente.
+
+25.3. PRESENTACIÓN
+Al entrar en un comercio, conservar la pantalla de juego horizontal. Mostrar el escenario del local, al comerciante y una ventana gráfica con catálogo. La ventana debe tener cerrar/volver, categorías y paginación interna, sin scroll del documento.
+
+======================================================================
+26. FASE 2 COMPLETA: VESTUARIO MODULAR POR CAPAS
+======================================================================
+
+26.1. OBJETIVO
+El vestuario debe permitir cambiar la ropa de Nicol sin regenerar el personaje completo en cada selección, siempre que existan capas gráficas realmente compatibles.
+
+Capas posibles:
+- Base corporal cubierta y adecuada a la etapa.
+- Parte superior.
+- Parte inferior.
+- Vestido/conjunto completo.
+- Calzado.
+- Medias.
+- Abrigos/chaquetas.
+- Accesorios de cabeza.
+- Accesorios de cuello.
+- Accesorios de manos.
+- Equipo de aventura.
+- Armadura y capas para la etapa adulta.
+
+No todas las capas se combinan entre sí. El sistema debe permitir definir exclusiones y compatibilidades.
+
+26.2. METADATA OBLIGATORIA
+Cada prenda debe tener:
+- assetId.
+- nombre.
+- categoría/capa.
+- etapa compatible.
+- pose compatible.
+- bodyVariant compatible.
+- canvasWidth/canvasHeight.
+- anchorX/anchorY o puntos de anclaje.
+- zIndex/orden de dibujo.
+- archivo de imagen.
+- miniatura.
+- color/variante, si existe.
+- requisitos.
+- precio, si es comprable.
+- etiquetas contextuales.
+
+26.3. COMPATIBILIDAD
+No superponer una prenda incompatible.
+No cambiar escala o proporciones para forzar el ajuste.
+No deformar cabello, cuerpo o manos.
+No reutilizar ropa adulta en las etapas infantiles o adolescentes.
+Si no hay overlay técnicamente compatible, utilizar una imagen completa de Nicol con esa combinación de pose y ropa y registrar esa combinación como sprite de cuerpo completo; no fingir que es modular.
+Permitir cambiar pose manteniendo ropa solo cuando exista variante compatible.
+
+26.4. VENTANA DE VESTUARIO
+Mostrar:
+- Nicol con el atuendo actual.
+- Categorías.
+- Miniaturas.
+- Vista previa.
+- Equipar.
+- Quitar.
+- Volver al atuendo anterior.
+- Precio/requisitos cuando se trata de una compra.
+
+Guardar la selección en el estado de partida y persistirla con el sistema de guardado actual.
+
+======================================================================
+27. FASE 2 COMPLETA: FESTIVALES DE LAS CUATRO ESTACIONES
+======================================================================
+
+Crear festivales originales para:
+- Primavera.
+- Verano.
+- Otoño.
+- Invierno.
+
+Cada festival debe integrarse con el calendario de doce meses y tres períodos por mes.
+
+Cada festival debe incluir:
+- Nombre e identidad visual.
+- Fondo de escenario.
+- Decoración y objetos ambientales.
+- Música ambiental propia o variante local.
+- NPC asistentes.
+- Diálogos y acontecimientos.
+- Actividades especiales.
+- Comercios temporales cuando corresponda.
+- Competencias.
+- Rivales.
+- Recompensas.
+- Recuerdos/objetos coleccionables.
+- Historial de participación.
+
+Competencias posibles:
+- Arte y pintura.
+- Música.
+- Cocina.
+- Danza.
+- Atletismo/deporte.
+- Conocimiento.
+- Combate.
+- Magia cuando esté desbloqueada.
+
+Cada competencia debe incluir:
+- Inscripción y requisitos.
+- Preparación.
+- Disciplina/atributos evaluados.
+- Rivales identificables y persistentes.
+- Reglas y puntuación transparentes.
+- Escena de presentación.
+- Resultado.
+- Premios.
+- Reputación.
+- Registro histórico.
+
+Los resultados deben depender de estadísticas, habilidades, preparación y dificultad. Puede existir variación acotada y reproducible mediante el RNG guardado, pero no resultados arbitrarios.
+
+Los rivales deben recordar encuentros anteriores, poder mejorar y volver en futuras temporadas.
+
+Los festivales deben dispararse una sola vez por edición/fecha. Recargar la página no debe duplicar premios ni eventos.
+
+======================================================================
+28. FASE 2 COMPLETA: RETRATOS Y SPRITES DE NPC
+======================================================================
+
+28.1. PERSONAJES YA EXISTENTES
+Comenzar por los NPC existentes en src/data/npcs.ts:
+- Mateo Navarro.
+- Clara Mendoza.
+- Profesora Elena Valdés.
+- Don Tomás Herrera.
+
+No cambiar sus nombres, relaciones o funciones existentes sin documentar la razón.
+
+Crear retratos dedicados que reflejen sus descripciones y personalidades ya escritas en los datos del proyecto. No inventar un aspecto que contradiga el texto existente.
+
+28.2. BIBLIOTECA DE NPC
+Después ampliar a:
+- Familiares.
+- Amigos.
+- Profesores.
+- Comerciantes.
+- Mentores.
+- Rivales de academia.
+- Rivales de competencias.
+- Aventureros.
+- Compañeros de equipo.
+- Personajes mágicos.
+- Antagonistas.
+- Jefes.
+- Personajes románticos adultos.
+
+28.3. RETRATOS
+Cada NPC de importancia narrativa debe tener, según su función:
+- Neutral.
+- Alegre.
+- Sonrisa.
+- Pensativo.
+- Sorprendido.
+- Preocupado.
+- Triste.
+- Enojado.
+- Expresión especial de evento.
+
+No es obligatorio generar todas las expresiones para NPC secundarios menores; priorizar los recurrentes.
+
+28.4. CONTINUIDAD
+Mantener para cada NPC:
+- Mismo rostro.
+- Edad coherente.
+- Cabello.
+- Tono de piel.
+- Ropa característica.
+- Accesorios.
+- Proporciones.
+- Estilo artístico común.
+
+Los personajes deben conservar su identidad en retrato, sprite de cuerpo completo, diálogos, tienda, academia y eventos.
+
+Integrar los retratos en diálogos y ventanas, no como decoración desconectada.
+
+======================================================================
+29. GENERACIÓN AUTÓNOMA DE IMÁGENES: ESTILO Y FLUJO DE ASSETS
+======================================================================
+
+29.1. USO DE REFERENCIAS EXISTENTES
+Utilizar las imágenes de Nicol y las hojas de referencia ya adjuntas como fuentes de dirección visual. No duplicar los assets que ya estén recortados e integrados.
+
+Primero crear/actualizar una ART_BIBLE dentro de docs/ART_BIBLE.md, que defina:
+- Estilo de ilustración.
+- Paleta.
+- Nivel de detalle.
+- Lineart.
+- Sombreado.
+- Proporciones por etapa.
+- Diseño del rostro de Nicol.
+- Cabello, ojos, piel y accesorios.
+- Estilo de fondos.
+- Diseño de monstruos.
+- Estilo de retratos.
+- Lenguaje visual de UI.
+- Reglas de iluminación.
+- Reglas de transparencia y escala.
+
+DIRECCIÓN ARTÍSTICA:
+- Anime moderno semi-realista, detallado y pulido, con líneas limpias y sombreado suave.
+- Personajes con acabado coherente con las ilustraciones de Nicol adjuntas.
+- Fondos anime pintados con perspectiva y luz ambiental cuidada.
+- UI de fantasía clásica con marcos ciruela/índigo y detalles dorados.
+- Mantener consistencia entre personajes, escenarios y recursos.
+- No cambiar el estilo a pixel art salvo que se diseñe una zona específica y el usuario lo apruebe.
+- No mezclar estilos 3D, render plástico o cartoon genérico con los sprites principales.
+
+Para Nicol adulta, conservar los rasgos respaldados por sus referencias adultas: cabello negro largo y abundante, ojos oscuros almendrados, piel de tono medio cálido, gafas cuando correspondan, piercing nasal y accesorios coherentes.
+
+Para la versión infantil y adolescente, mantener sus rasgos reconocibles con proporciones y vestimenta propias de su edad. No transferir vestuario, poses o expresiones sugerentes de la etapa adulta a menores.
+
+29.2. GENERACIÓN NATIVA DENTRO DE BUILD MODE
+Cuando Google AI Studio Build Mode ofrezca su capacidad nativa de generación de imágenes (por ejemplo, la herramienta/AI Chip de generación de imágenes integrada y el agente de assets de Build), utilizarla para crear recursos personalizados directamente durante el desarrollo, siempre que la interfaz confirme que se usa la cuota incluida del usuario y que no produce un coste adicional.
+
+No llamar a Gemini API, Imagen API, Nano Banana API ni endpoints externos desde el código de la aplicación.
+La generación nativa del agente de Build durante la autoría del proyecto es distinta de la generación en tiempo de ejecución de la aplicación. Los recursos generados deben quedar guardados como archivos locales del proyecto y no generarse cada vez que el jugador abre una pantalla.
+
+Si la función nativa no está disponible en la sesión, si se pide una API key, si aparece un coste adicional o si el uso excede la cuota incluida, detener esa generación y registrar el recurso como pendiente. No buscar una vía alternativa de pago.
+
+29.3. GENERAR RECURSOS INDIVIDUALES, NO INFOGRAFÍAS FINALES
+No crear una sola infografía gigante para luego fingir que son assets separados.
+Priorizar:
+- PNG individual con alfa real para personaje/objeto.
+- Fondos horizontales separados para escenarios.
+- Retratos individuales.
+- Spritesheets de animación con celdas uniformes solo si se incluye metadata precisa de frames.
+- Atlas de iconos solo con metadata de recorte.
+- SVG original para marcos y elementos UI cuando sea más adecuado.
+
+No incluir rótulos, números, marcas de agua o texto dentro de imágenes que requieran texto dinámico o localización.
+
+29.4. BATCHES DE PRODUCCIÓN
+Producir assets según la fase activa, no generar cientos de imágenes sin integración.
+
+BATCH 1 — UI Y ESCENARIOS:
+- Marco base de ventana nine-slice.
+- Variantes de ventana/díalogo/panel.
+- Fondo de academia.
+- Fondo de tienda de ropa.
+- Fondo de armería.
+- Fondo de mercado.
+- Fondo de herboristería.
+- Fondo de librería.
+- Fondo de taller.
+- Fondo de clínica.
+- Mapa ilustrado de Valverde del Alba.
+- Iconos de ubicaciones.
+
+BATCH 2 — NPC:
+- Retratos de Mateo, Clara, Elena y Don Tomás.
+- Retratos de comerciantes nuevos.
+- Profesores/maestros de disciplinas.
+- Rivales recurrentes.
+- Otros NPC según eventos.
+
+BATCH 3 — VESTUARIO:
+- Conjuntos infantiles y adolescentes apropiados.
+- Conjuntos adultos cotidianos, profesionales, académicos, festivos y de aventura.
+- Calzado y accesorios.
+- Variantes por pose cuando sea necesario.
+- Capas modulares solo si tienen alineación comprobable.
+
+BATCH 4 — FESTIVALES:
+- Fondos para primavera, verano, otoño e invierno.
+- Decoración y objetos.
+- Retratos/poses de eventos.
+- Stands y tiendas temporales.
+- Elementos para torneos.
+
+BATCH 5 — AVENTURA Y BATALLA:
+- Bosques, cuevas, ruinas, montañas, torres y mazmorras.
+- Fondos de batalla.
+- Enemigos comunes.
+- Criaturas mágicas.
+- Jefes.
+- Sprites de espera, ataque, daño, defensa y derrota.
+- Iconos de armas, armaduras, consumibles y habilidades.
+
+BATCH 6 — ANIMACIONES Y AMBIENTE:
+- Mini sprites/chibi de mapa si corresponde.
+- Caminar en cuatro direcciones.
+- Interacciones de entorno.
+- Animaciones de batalla.
+- Objetos ambientales animados.
+
+29.5. INTEGRACIÓN OBLIGATORIA
+Cada recurso generado debe:
+1. Guardarse en la carpeta correcta.
+2. Tener nombre descriptivo y estable.
+3. Registrarse en asset-manifest.json.
+4. Registrarse en docs/ASSET_INVENTORY.md.
+5. Tener categoría, dimensions, transparencia, etapa, pose y compatibilidad cuando aplique.
+6. Ser utilizado por una pantalla o sistema real.
+7. Verificarse en la vista previa.
+8. Evitar duplicados.
+
+No contar como “generado e integrado” un recurso que solo se describió en un prompt o apareció en una imagen de referencia.
+
+======================================================================
+30. MÚSICA AMBIENTAL SIEMPRE ACTIVA Y AUDIO POR ESCENA
+======================================================================
+
+La experiencia no debe sentirse permanentemente silenciosa. Debe existir música ambiental y sonido en el juego desde la primera versión de esta actualización.
+
+30.1. REGLA DE REPRODUCCIÓN
+- La música de fondo debe estar habilitada por defecto.
+- La ambientación sonora debe estar habilitada por defecto.
+- La música debe comenzar después de la primera interacción real del usuario (tap/click/tecla), porque el navegador puede bloquear autoplay antes de un gesto.
+- Si el navegador bloquea audio, mostrar un aviso claro “Tocar para activar sonido”; no dejar la aplicación silenciosa sin explicación.
+- Una vez desbloqueado AudioContext, iniciar la música ambiental actual y mantenerla en bucle.
+- Al cambiar de escena, hacer crossfade breve a la pista/ambiente correspondiente.
+- No reproducir varias pistas de fondo simultáneamente.
+- Mantener el estado de audio al abrir/cerrar ventanas.
+- Permitir mutear manualmente, pero no iniciar el juego silenciado por defecto.
+- Recordar las preferencias de volumen mediante la persistencia de configuración ya existente.
+
+30.2. MEZCLADOR
+Controles independientes:
+- Música.
+- Ambiente.
+- Efectos.
+- Voz, si se añade.
+
+Valores iniciales sugeridos:
+- Música: 0.28.
+- Ambiente: 0.32.
+- Efectos: 0.55.
+Los valores deben ser configurables.
+
+30.3. MÚSICA LOCAL PROCEDURAL
+Extender audioService.ts para producir temas/loops musicales locales mediante Web Audio API, con capas musicales y secuencias que tengan principio y fin de compás:
+- Acordes suaves.
+- Pads.
+- Melodía sencilla.
+- Arpegios discretos.
+- Bajo moderado.
+- Percusión ligera cuando corresponda.
+- Variaciones musicales lentas.
+- Envolventes para evitar clics.
+- Programación musical reproducible.
+- Volumen moderado, sin picos repentinos.
+
+Crear loops suficientemente agradables y diferenciados; no limitar todo a un pitido aislado o una onda constante.
+
+30.4. CATÁLOGO MUSICAL POR CONTEXTO
+Crear pistas/loops locales para:
+- Pantalla de título.
+- Hogar.
+- Dormitorio.
+- Escuela/academia.
+- Ciudad.
+- Comercio.
+- Tienda de ropa.
+- Biblioteca.
+- Parque.
+- Bosque.
+- Exploración.
+- Mazmorra.
+- Combate.
+- Torneo.
+- Festival de primavera.
+- Festival de verano.
+- Festival de otoño.
+- Festival de invierno.
+- Escena emotiva.
+- Diálogo/relación adulta.
+- Epílogo/final.
+
+No es obligatorio que cada lugar tenga una composición completamente distinta desde el primer commit; se pueden crear variaciones de instrumentación/tempo y completar el catálogo por etapas. Pero desde la primera actualización debe existir música audible en el hogar, la pantalla principal y al menos los contextos esenciales.
+
+30.5. AMBIENTES PROCEDURALES
+Incluir capas locales:
+- Hogar: interior suave, reloj, fuego o ambiente cálido muy discreto.
+- Academia: murmullo lejano muy suave, páginas, campana si corresponde.
+- Ciudad: actividad urbana lejana.
+- Parque/bosque: pájaros, viento y hojas.
+- Tienda: campanilla de puerta y ambiente interior.
+- Exploración: viento, agua, insectos según región.
+- Mazmorra: aire cavernoso, goteo y resonancia leve.
+- Festival: gente, puestos y celebración discreta.
+- Combate: música de tensión y efectos puntuales.
+
+No saturar la mezcla. No incluir voces humanas generadas sin recurso real ni fingir que se reproducen.
+
+30.6. MÚSICA EXTERNA SOLO COMO IMPORTACIÓN MANUAL
+El usuario puede generar manualmente música con una herramienta oficial a la que ya tenga acceso y dentro de la cuota incluida, descargarla e importarla como archivo local. El juego no llama a APIs de música.
+No se debe solicitar ni activar facturación ni usar créditos extra.
+
+======================================================================
+31. ACTUALIZACIÓN DE FASES, DOCUMENTACIÓN Y PRUEBAS
+======================================================================
+
+Actualizar docs/ROADMAP.md para marcar Fase 1 como estado existente solo después de revalidar, y agregar una Fase 2 con hitos:
+1. Layout apaisado y ventanas.
+2. Academias y rangos de maestría.
+3. Comercios dedicados de Valverde del Alba.
+4. Vestuario modular por capas.
+5. Mapa interactivo y navegación local.
+6. Festivales estacionales y competencias.
+7. Retratos NPC.
+8. Audio ambiental activo y música local.
+9. Exploración y combate.
+10. Pruebas integrales y balance.
+
+Actualizar o crear:
+- docs/ART_BIBLE.md
+- docs/ACADEMY_MASTERY.md
+- docs/SHOPS_AND_ECONOMY.md
+- docs/WARDROBE_LAYERS.md
+- docs/SEASONAL_FESTIVALS.md
+- docs/NPC_VISUALS.md
+- docs/AUDIO_LOCAL_ONLY.md
+- docs/UI_LAYOUT.md
+- docs/WINDOW_SYSTEM.md
+- docs/ASSET_INVENTORY.md
+- docs/ROADMAP.md
+
+PRUEBAS ADICIONALES:
+- Subir una disciplina de Inicial a Básico.
+- Intentar ascender sin requisitos y comprobar bloqueo con explicación.
+- Completar una evaluación y avanzar rango.
+- Comprar en dos comercios diferentes.
+- Verificar que cada comercio tiene catálogo y comerciante correctos.
+- Equipar una prenda compatible y cambiar de pose.
+- Rechazar una prenda incompatible sin corromper el sprite.
+- Participar en un festival de cada estación.
+- Verificar que un festival no se activa dos veces en el mismo período.
+- Completar una competencia cuyo resultado dependa de habilidades y rival.
+- Abrir diálogos de NPC y comprobar retratos correctos.
+- Cambiar de hogar a tienda, academia, parque y combate y comprobar que la música cambia con crossfade.
+- Comprobar que el audio comienza tras la primera interacción del usuario.
+- Recargar y comprobar que la preferencia de audio se conserva.
+- Verificar que no existen llamadas de red a APIs externas para generar música o imágenes.
+
+======================================================================
+32. OBJETIVO DE ESTA VERSIÓN 2.0
+======================================================================
+
+La versión 2.0 debe sentirse como un simulador clásico de gestión y aventura, con una interfaz horizontal fija, paneles y ventanas ornamentales, calendario, formación, comercios, vestuario, festivales, competencias, NPC con retratos, mapas, exploración, combate y música ambiental audible.
+
+Debe mantener:
+- La identidad original de Nicol.
+- La coherencia de sus etapas de vida.
+- Los sprites y fondos ya integrados.
+- Los motores probados.
+- El guardado actual.
+- El funcionamiento offline/local del runtime.
+- El idioma español.
+
+Debe añadir:
+- Academias con seis niveles de maestría por disciplina.
+- Comercios realmente distintos.
+- Vestuario por capas donde exista compatibilidad técnica.
+- Festivales de las cuatro estaciones.
+- Competencias y rivales.
+- Retratos dedicados para NPC.
+- Generación nativa de imágenes del Build Agent, únicamente dentro de cuota incluida y sin API de runtime.
+- Música ambiental local activa por defecto después del primer gesto del usuario.
+- Efectos y ambientes por escena.
+
+No crear una Memory Card nueva.
+No crear otro servicio de guardado.
+No activar APIs facturables.
+No dejar el juego silenciado por defecto.
+No volver a la interfaz web vertical.
+No entregar únicamente documentos o maquetas.
+
+FIN DE LA ESPECIFICACIÓN v2.0.

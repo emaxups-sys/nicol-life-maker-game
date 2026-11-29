@@ -1,0 +1,1365 @@
+NICOL LIFE MAKER
+ACTUALIZACIÓN INCREMENTAL v2.1
+EXPLORACIÓN TOP-DOWN · ENEMIGOS VISIBLES Y PERSEGUIDORES · BATALLA ANIME POR TURNOS
+EQUIPAMIENTO VISIBLE · ICONOS DE OBJETOS · RETRATOS NPC/COMERCIANTES
+VESTUARIOS POR CONTEXTO · ESCENAS ANIMADAS DE ESTUDIO Y TRABAJO
+RECURSOS GRÁFICOS AUTÓNOMOS · SIN APIs EXTERNAS FACTURABLES
+
+FECHA: 28/11/2026
+IDIOMA DEL JUEGO: ESPAÑOL
+TIPO DE CAMBIO: ACTUALIZACIÓN SOBRE NICOL LIFE MAKER v2.0 YA EXISTENTE
+NO CREAR OTRO PROYECTO. NO REINICIAR. NO BORRAR FUNCIONES QUE YA FUNCIONAN.
+
+======================================================================
+0. OBJETIVO Y ORDEN DE AUTORIDAD
+======================================================================
+
+Esta actualización se aplica sobre el proyecto NICOL LIFE MAKER v2.0 que ya existe en Google AI Studio Build Mode.
+
+No es un prompt de creación desde cero. La aplicación ya cuenta, según el último informe entregado, con:
+- Interfaz apaisada fija.
+- Ventanas gráficas nine-slice.
+- Calendario mensual de tres períodos.
+- Atributos, bienestar, economía e inventario.
+- Academias, rangos de maestría y certificados.
+- Ocho comercios.
+- Vestuario modular por capas.
+- Cuatro festivales con rivales persistentes.
+- Mapa de Valverde del Alba.
+- Exploración en cuatro regiones.
+- Combate por turnos básico.
+- Finales múltiples.
+- NPC con retratos para algunos personajes.
+- Audio local por Web Audio API.
+- Guardado actual en IndexedDB/localStorage y cinco ranuras manuales, según la implementación anterior.
+
+El agente debe inspeccionar el código real y no tomar el informe como sustituto de las pruebas.
+
+ORDEN DE AUTORIDAD:
+1. Código y recursos actuales que funcionan.
+2. Estado real del proyecto y tests.
+3. Dirección artística y sprites de Nicol ya integrados.
+4. Capturas adjuntas de Golden Sun GBA y Pokémon Mystery Dungeon GBA, utilizadas solamente como referencias de mecánica, cámara, navegación, mapa y disposición de batalla.
+5. Esta especificación v2.1.
+6. Libertad creativa del agente, siempre que respete lo anterior.
+
+OBJETIVO:
+Convertir la exploración actual en una experiencia de aventura top-down por casillas, con mapas recorribles, Nicol y compañeros visibles, enemigos colocados dentro del mundo, patrullas y persecución real. El contacto con un enemigo visible debe iniciar una batalla separada por turnos, con criaturas ilustradas en estilo anime coherente con Nicol.
+
+Además, completar el ecosistema de objetos visuales, retratos, equipamiento y animaciones de actividades. El jugador debe poder ver qué compra, quién le vende, qué tiene equipado Nicol y cómo se ve ese equipo en su cuerpo. Las actividades de calendario deben mostrar escenas animadas de estudio, trabajo y otras acciones, con resultados y cambios de estadísticas visibles.
+
+======================================================================
+1. REFERENCIAS VISUALES ADJUNTAS: QUÉ TOMAR DE CADA UNA
+======================================================================
+
+Las referencias adjuntas pertenecen a capturas de Golden Sun para Game Boy Advance y Pokémon Mystery Dungeon: Blue Rescue Team. No son recursos gráficos del proyecto y no deben copiarse ni recortarse para usarse como assets.
+
+INSPIRACIÓN DE GOLDEN SUN:
+- Exploración top-down de rutas y espacios exteriores.
+- Mapas con caminos, desniveles, acantilados, puentes, agua, árboles, ruinas y entradas.
+- Navegación por escenarios conectados.
+- Lectura clara de obstáculos y caminos.
+- Transición de exploración a una pantalla de batalla independiente.
+- En batalla, enemigos muy visibles enfrentados al grupo, barras de vida y comandos por turnos.
+- Combate con habilidades, magia, objetos y acciones tácticas.
+
+INSPIRACIÓN DE POKÉMON MYSTERY DUNGEON:
+- Mazmorras y mapas vistos desde arriba.
+- Movimiento por cuadrícula/casillas.
+- Nicol y sus compañeros como personajes visibles recorriendo el mapa.
+- Enemigos y criaturas visibles dentro del propio escenario.
+- Mini mapa o mapa de exploración.
+- Información compacta del grupo.
+- Acciones de mapa como movimientos, objetos, equipo/compañeros y menú.
+- Los enemigos actúan dentro del mapa y reaccionan a los movimientos del jugador.
+- La exploración debe sentirse como recorrer un lugar y no como elegir una región en una lista.
+
+ADAPTACIÓN PROPIA:
+- Conservar la identidad gráfica de NICOL LIFE MAKER.
+- No convertir todo el proyecto a pixel art.
+- No usar sprites, criaturas, mapas, nombres ni elementos protegidos de Pokémon o Golden Sun.
+- Crear una versión top-down/chibi de Nicol para moverse por el mapa, derivada visualmente de su diseño oficial.
+- En escenas de diálogo y pantallas de estado, seguir usando los sprites anime semi-realistas existentes.
+- En batalla, usar ilustraciones/sprites de combate anime semi-realistas, con personajes y monstruos dibujados en el mismo estilo.
+- Los mapas pueden tener composición de tiles de aventura clásica, pero con arte original anime pintado, texturas limpias y colores compatibles con los fondos existentes.
+- La lectura del mapa y la lógica de juego tienen prioridad sobre una imitación exacta del pixel art.
+
+======================================================================
+2. AUDITORÍA Y CONSERVACIÓN DEL PROYECTO
+======================================================================
+
+Antes de modificar:
+1. Inspeccionar package.json, estructura de src, public/assets y docs.
+2. Revisar src/engine/adventureEngine.ts y src/data/adventure.ts.
+3. Revisar src/types/game.ts y saveService.ts.
+4. Revisar src/data/items.ts, wardrobeLayers.ts y shops.ts.
+5. Revisar WardrobeWindow, WardrobeOverlaySvg, InventoryPanel, ShopsWindow y NpcAvatar.
+6. Revisar AudioService y AudioCatalog.
+7. Revisar la estructura actual de BattleWindow/AdventureWindow o equivalentes.
+8. Revisar tests existentes y ejecutar la suite antes de cambiar código.
+9. Crear checkpoint si el entorno lo permite.
+
+NO:
+- Crear una nueva app.
+- Reemplazar motores probados por mocks.
+- Duplicar sistemas existentes.
+- Borrar assets anteriores.
+- Eliminar IndexedDB/localStorage.
+- Agregar Memory Card o guardado paralelo.
+- Conectar servicios externos facturables.
+- Reiniciar el historial de partidas.
+
+El saveService actual debe conservarse. Si los nuevos datos necesitan persistencia, extender el modelo de guardado mediante migraciones versionadas y retrocompatibles. Los campos nuevos deben tener valores por defecto seguros para partidas antiguas.
+
+======================================================================
+3. NUEVO SISTEMA DE AVENTURA TOP-DOWN POR CASILLAS
+======================================================================
+
+3.1. VISTA Y CÁMARA
+
+La exploración debe mostrar un mapa desde arriba, con el personaje visible caminando por el escenario. La cámara debe mantener al personaje en una posición legible y desplazar el mundo cuando sea necesario.
+
+Implementar:
+- Vista top-down 2D.
+- Mapa compuesto por tiles/casillas o por capas de celdas.
+- Tamaño lógico uniforme de casilla (por ejemplo 32x32 o 48x48 unidades de mundo, ajustable).
+- Renderizado escalado para el viewport horizontal.
+- Cámara con seguimiento suave o centrado por zona.
+- Capas de terreno, decoración, obstáculos, entidades, objetos y efectos.
+- Colisiones precisas.
+- Rutas transitables claramente diferenciadas.
+- Transiciones entre mapas.
+- Entradas y salidas.
+- Zonas de evento.
+- Objetos examinables.
+
+El mapa debe ser una escena recorrible de verdad, no una ilustración con etiquetas superpuestas.
+
+3.2. MOVIMIENTO
+
+Controles para escritorio:
+- Flechas.
+- WASD.
+- Teclas configurables si ya existe configuración.
+
+Controles para móvil horizontal:
+- Pad direccional táctil en esquina inferior izquierda.
+- Botón de acción/interactuar.
+- Botón de menú/mapa.
+- Controles suficientemente grandes para el pulgar.
+- No exigir teclado en móvil.
+
+MOVIMIENTO PRINCIPAL:
+- Avance por una casilla por acción.
+- La animación puede interpolar suavemente entre casillas para evitar saltos bruscos.
+- Bloquear movimiento diagonal si el diseño de colisión no lo permite.
+- Evitar atravesar paredes, agua profunda, acantilados, árboles, muebles y obstáculos.
+- Respetar puentes, escaleras, puertas, pasarelas y desniveles.
+- Permitir inspeccionar e interactuar con objetos adyacentes.
+- El personaje debe mirar hacia la última dirección de movimiento.
+- La animación debe tener frames o estados distintos para arriba, abajo, izquierda y derecha.
+
+3.3. GRUPO Y COMPAÑEROS
+
+Permitir que uno o más compañeros acompañen a Nicol cuando la historia y el sistema de equipo lo permitan.
+
+Cada compañero:
+- Tiene sprite top-down propio.
+- Sigue una posición de ruta detrás de Nicol.
+- Evita superponerse exactamente con el líder cuando sea posible.
+- No atraviesa obstáculos.
+- Se recoloca de forma controlada si queda bloqueado.
+- Tiene animación direccional e idle.
+- Aparece también en combate si está en el grupo activo.
+
+En lugares donde los compañeros no deban entrar, ocultarlos de manera narrativa y restaurarlos al regresar.
+
+3.4. ESTRUCTURA DE DATOS DEL MAPA
+
+Cada mapa debe tener:
+- id.
+- nombre.
+- región.
+- ancho y alto en celdas.
+- tileSize.
+- capas de tiles.
+- matriz de colisión/transitabilidad.
+- puntos de entrada y salida.
+- ubicaciones de NPC.
+- puntos iniciales de enemigos.
+- rutas de patrulla.
+- objetos recogibles.
+- cofres.
+- trampas.
+- puntos de descanso.
+- eventos.
+- zonas de niebla/descubrimiento.
+- música y ambiente local.
+- referencias a assets.
+- requisitos de acceso.
+- estado de exploración.
+
+Evitar guardar el mapa completo duplicado dentro de cada partida si el mapa es estático. Guardar el estado dinámico: posición del jugador, enemigos derrotados, cofres abiertos, objetos recogidos, trampas activadas, zonas descubiertas y eventos completados.
+
+======================================================================
+4. DISEÑO DE MAPAS Y REGIONES
+======================================================================
+
+Crear mapas originales para las cuatro regiones existentes y ampliar cuando sea apropiado.
+
+Tipos:
+- Bosques.
+- Llanuras.
+- Senderos.
+- Montañas.
+- Glaciares.
+- Desiertos.
+- Cuevas.
+- Ruinas.
+- Mazmorras.
+- Costas y puertos.
+- Aldeas.
+- Zonas mágicas.
+- Templos.
+- Torres.
+- Áreas secretas.
+
+Tiles y elementos ambientales:
+- Césped.
+- Tierra.
+- Arena.
+- Piedra.
+- Rocas.
+- Acantilados.
+- Agua.
+- Ríos.
+- Puentes.
+- Cascadas.
+- Árboles.
+- Arbustos.
+- Flores.
+- Troncos.
+- Setas.
+- Nieve.
+- Hielo.
+- Lava estilizada cuando corresponda.
+- Escaleras.
+- Puertas.
+- Cofres.
+- Carteles.
+- Campamentos.
+- Ruinas.
+- Columnas.
+- Barriles.
+- Vallas.
+
+Los mapas deben ser legibles desde el punto de vista de juego. Los árboles y objetos altos pueden tener una capa de oclusión que se dibuja por delante del personaje cuando pasa detrás de ellos.
+
+Crear caminos alternativos, pequeños secretos, cofres, zonas de riesgo y puntos de descanso. No llenar el mapa de elementos decorativos sin función o sin relación espacial.
+
+4.1. MINI MAPA
+- Mostrar minimapa compacto en una esquina de la pantalla de aventura.
+- Marcar la posición de Nicol.
+- Mostrar compañeros.
+- Marcar enemigos detectados, no los que estén ocultos por niebla.
+- Marcar cofres descubiertos, salidas, campamentos y objetivos.
+- Permitir ampliar el mapa en una ventana.
+- Actualizarse cuando el jugador explora.
+- No revelar automáticamente zonas desconocidas.
+
+4.2. NIEBLA DE GUERRA
+- Las celdas no visitadas deben permanecer ocultas o poco detalladas.
+- Las zonas ya exploradas quedan registradas.
+- La visibilidad puede depender de una distancia de visión alrededor de Nicol.
+- No mostrar enemigos detrás de paredes si no hay línea de visión.
+
+======================================================================
+5. ENEMIGOS VISIBLES, PATRULLAS Y PERSECUCIÓN
+======================================================================
+
+ESTE ES UNO DE LOS REQUISITOS MÁS IMPORTANTES.
+
+No usar encuentros aleatorios invisibles como sistema principal de combate.
+
+5.1. PRESENCIA EN EL MAPA
+- Los enemigos deben existir como entidades visibles en el mapa.
+- Deben tener su propio sprite top-down/chibi.
+- Deben ocupar casillas o posiciones reales.
+- Deben respetar colisiones y terreno.
+- Deben poder patrullar, esperar, vigilar, dormir o moverse según su especie.
+- Deben conservar su estado durante la exploración.
+- No deben aparecer encima de Nicol ni materializarse en la casilla del jugador.
+
+5.2. ESTADOS DE IA
+Cada enemigo puede tener estados:
+- Dormido.
+- Quieto.
+- Patrullando.
+- Vigilando.
+- Sospecha.
+- Persiguiendo.
+- Buscando.
+- En combate.
+- Derrotado.
+- Retirándose.
+
+5.3. DETECCIÓN
+El enemigo detecta a Nicol usando:
+- Distancia.
+- Línea de visión.
+- Obstáculos.
+- Dirección de mirada si corresponde.
+- Ruido/acción del jugador cuando el sistema lo utilice.
+- Condiciones especiales de especie.
+
+Al detectar:
+- Cambia de estado.
+- Muestra una señal visual discreta (icono, animación o cambio de postura).
+- Empieza a perseguir a Nicol por una ruta válida.
+
+5.4. PERSECUCIÓN
+- Usar BFS, A*, Dijkstra u otro pathfinding local adecuado.
+- No permitir que el enemigo atraviese muros u obstáculos.
+- Evitar movimientos absurdos o teletransportes.
+- Definir velocidad/ritmo por tipo de enemigo.
+- En el modo de movimiento por turnos, el enemigo realiza su movimiento después de cada paso del jugador.
+- La animación puede ser fluida aunque el estado lógico avance por casillas.
+- Si pierde de vista a Nicol, buscar su última posición conocida durante algunos turnos.
+- Si no la encuentra, regresar a patrulla o vigilancia.
+
+5.5. ACTIVACIÓN DEL COMBATE
+El combate se activa cuando:
+- El enemigo llega a la casilla de Nicol.
+- O entra en una casilla adyacente que el diseño defina como contacto/alcance de embestida.
+- O se dispara una zona especial de jefe claramente visible.
+
+No activar combate por una probabilidad aleatoria oculta mientras Nicol camina.
+
+Antes de la transición:
+- Congelar el mapa.
+- Guardar posición y estado de entidades.
+- Registrar el enemigo y la región.
+- Preparar la formación de aliados.
+- Cambiar a la escena de batalla.
+
+Después de ganar:
+- El enemigo queda derrotado y desaparece o deja un marcador/cuerpo no gráfico según su tipo.
+- Se entregan recompensas una sola vez.
+- Se conserva el estado del mapa.
+- Se regresa a la misma zona y posición, con un pequeño ajuste para evitar que otro enemigo active batalla instantáneamente.
+- Los cofres y objetos abiertos siguen abiertos.
+
+Después de escapar:
+- El enemigo puede seguir presente y reanudar persecución, o retirarse temporalmente según reglas.
+- No borrar la entidad automáticamente sin motivo.
+
+Después de perder:
+- Aplicar consecuencias configuradas: retirada, rescate, pérdida de recursos moderada u otro evento.
+- No borrar la partida.
+- No producir un softlock.
+- Siempre ofrecer una ruta de recuperación.
+
+5.6. SPAWNS CONTROLADOS
+- Colocar enemigos en ubicaciones definidas del mapa o mediante generación determinista con semilla.
+- No generar un enemigo nuevo cada vez que Nicol pisa una casilla.
+- Guardar los enemigos derrotados.
+- Evitar farming infinito no intencional.
+- Los refuerzos, si existen, deben estar ligados a eventos/zonas y anunciados por la escena.
+
+======================================================================
+6. SPRITES TOP-DOWN DE PERSONAJES Y ENEMIGOS
+======================================================================
+
+6.1. NICOL
+Crear una representación top-down pequeña/chibi para mapas:
+- Frente/abajo.
+- Espalda/arriba.
+- Izquierda.
+- Derecha.
+- Idle.
+- Caminar.
+- Interactuar.
+- Recoger objeto.
+- Recibir daño.
+- Victoria, cuando corresponda.
+
+Debe ser reconocible como Nicol:
+- Cabello negro largo adaptado al tamaño del sprite.
+- Rasgos y accesorios distintivos cuando sean visibles.
+- Proporciones infantiles/adolescentes/adultas según etapa.
+- Vestuario del loadout actual de aventura.
+- No sustituirla por un personaje genérico.
+
+6.2. COMPAÑEROS Y NPC
+Los NPC que se mueven por mapas deben tener sprites top-down propios, con direcciones y estados básicos. Los NPC estáticos pueden tener idle.
+
+6.3. ENEMIGOS
+Crear una biblioteca original de monstruos anime/fantásticos:
+- Criaturas pequeñas.
+- Slimes originales.
+- Bestias del bosque.
+- Insectos.
+- Aves monstruosas.
+- Lobos u otras criaturas.
+- Golems.
+- Espíritus.
+- Criaturas acuáticas.
+- Enemigos mágicos.
+- Guardianes.
+- Jefes regionales.
+
+Cada enemigo principal debe tener:
+- Sprite top-down de mapa.
+- Sprite/ilustración de batalla más grande.
+- Icono o retrato del bestiario.
+- Nombre.
+- Región.
+- Estadísticas.
+- Comportamiento.
+- Patrulla.
+- Rango de detección.
+- Habilidades.
+- Resistencias.
+- Recompensas.
+- Animaciones disponibles.
+
+No copiar criaturas de Pokémon ni de Golden Sun. Diseñar especies propias con siluetas, nombres, colores y habilidades originales.
+
+6.4. ESTILO
+Los sprites de mapa pueden ser pequeños y simplificados para lectura top-down, pero deben conservar la misma paleta, diseño y rasgos de las ilustraciones anime semi-realistas del juego. No introducir pixel art de baja resolución como estilo dominante.
+
+======================================================================
+7. BATALLA POR TURNOS CON PRESENTACIÓN ANIME
+======================================================================
+
+7.1. TRANSICIÓN
+Al tocar/ser alcanzado por enemigo visible, realizar una transición breve:
+- Desvanecer o desplazar la vista de mapa.
+- Cargar escenario de combate según región.
+- Presentar enemigos.
+- Presentar Nicol y aliados.
+- Mostrar barras y comandos.
+- Iniciar turno.
+
+7.2. COMPOSICIÓN DE BATALLA
+Pantalla horizontal fija.
+- Fondo amplio que refleje bosque, cueva, ruinas, montaña, desierto u otra región.
+- Enemigos visibles al frente/en el lado opuesto.
+- Nicol y aliados en formación al otro lado.
+- Sprites de batalla grandes, no iconos genéricos.
+- HUD compacto con PV/PM y estados.
+- Orden de turnos.
+- Panel inferior de comandos.
+- Mensajes breves de combate.
+- Selección de objetivo visible.
+
+La composición puede inspirarse en Golden Sun GBA: enemigo claramente enfrentado al grupo, estado del equipo y menú de acciones por turnos. Debe conservar arte anime semi-realista original.
+
+7.3. COMANDOS
+- Atacar.
+- Defender.
+- Habilidad.
+- Magia.
+- Objeto.
+- Equipo/formación, cuando el combate lo permita.
+- Escapar.
+
+Cada acción debe tener efecto real y coste cuando corresponda.
+
+7.4. LÓGICA
+- Iniciativa por velocidad/estadística.
+- Orden de turnos visible.
+- Daño calculado con ataque, defensa, habilidad, elemento, equipo y variación acotada.
+- Selección de objetivo.
+- Estados alterados.
+- Resistencias.
+- Críticos cuando corresponda.
+- Coste de PM/energía.
+- Enfriamiento solo si se define.
+- IA enemiga.
+- Derrota y victoria.
+- Recompensas.
+- Registro de batalla.
+
+La IA enemiga debe tener comportamiento coherente y no elegir acciones imposibles. Los jefes pueden tener patrones y fases explicadas visualmente.
+
+7.5. ANIMACIONES
+- Idle.
+- Preparar ataque.
+- Ataque.
+- Lanzar magia.
+- Defender.
+- Recibir daño.
+- Esquivar.
+- Curarse.
+- Victoria.
+- Derrota.
+- Entrada de jefe.
+
+Usar spritesheets de frames uniformes o imágenes individuales con transiciones locales. Registrar metadata de frames. No afirmar que existe una animación si solo hay una imagen fija.
+
+7.6. EQUIPO ACTIVO
+Permitir formar un equipo de aventura de tamaño configurable. Los compañeros activos luchan con sus habilidades y equipo. Los que no están activos no aparecen en la formación.
+
+7.7. RESULTADO
+Mostrar:
+- EXP.
+- Monedas.
+- Objetos obtenidos.
+- Progreso de misiones.
+- Estado del equipo.
+- Condición de victoria/derrota.
+
+Todo en español.
+
+======================================================================
+8. EQUIPAMIENTO: ARMAS, ARMADURAS Y ACCESORIOS VISIBLES EN EL CUERPO
+======================================================================
+
+Ahora los objetos no deben ser solamente estadísticas o nombres de texto. El jugador debe ver el equipamiento sobre Nicol.
+
+8.1. RANURAS DE EQUIPO
+Definir slots:
+- Cabeza.
+- Cuerpo/armadura.
+- Capa/abrigo, si corresponde.
+- Manos/arma principal.
+- Mano secundaria/escudo.
+- Calzado.
+- Accesorio 1.
+- Accesorio 2.
+- Accesorio especial.
+
+El número de slots depende de la etapa y reglas del equipo, pero no permitir duplicaciones ni equipamiento incompatible.
+
+8.2. REPRESENTACIÓN
+- Cada arma debe tener sprite/icono individual.
+- Cada armadura debe tener una imagen individual.
+- Cada escudo debe tener una imagen individual.
+- Cada accesorio debe tener una imagen individual.
+- Las prendas deben verse en el cuerpo cuando existan capas compatibles.
+- El arma debe aparecer en la mano, funda o posición correcta.
+- El escudo debe situarse en la mano secundaria o lugar definido.
+- El casco debe respetar la cabeza y el cabello.
+- La capa debe situarse detrás o delante del cuerpo según su anclaje.
+
+No poner todos los accesorios centrados sobre el torso ni flotando encima de la cabeza. Evitar que broches, lazos e insignias aparezcan en ubicaciones aleatorias.
+
+8.3. ANCLAJES TÉCNICOS
+Crear sistema de anclajes por pose y variante corporal:
+- head_top.
+- forehead.
+- hair_clip_left/right.
+- neck_center.
+- chest_center.
+- shoulder_left/right.
+- hand_left/right.
+- waist_center.
+- back_center.
+- foot_left/right.
+
+Nombres definitivos pueden variar, pero deben estar centralizados y documentados.
+
+Cada overlay debe definir:
+- assetId.
+- poseId.
+- bodyVariant.
+- anchorId.
+- offsetX.
+- offsetY.
+- scaleX/scaleY.
+- rotation.
+- zIndex.
+- mirrorRule.
+- compatibility.
+- etapa compatible.
+
+Calcular anclajes con relación al lienzo/base del personaje, no coordenadas arbitrarias en la pantalla.
+
+8.4. POSES Y COMPATIBILIDAD
+Una prenda/accesorio debe tener variante para la pose en la que se usa. Los anclajes pueden variar por pose porque el cuerpo y los brazos se mueven.
+
+No forzar el mismo offset para una pose de saludo y una pose neutral si el accesorio se desplaza con el brazo.
+
+Si no existe una variante compatible:
+- No dibujar el overlay incorrecto.
+- Mostrar aviso “Este accesorio no tiene una variante compatible con esta pose”.
+- Usar una pose alternativa compatible o una imagen compuesta completa si existe.
+
+8.5. IMÁGENES COMPUESTAS COMO RESPALDO
+Para combinaciones complejas que no puedan componerse correctamente por capas, producir sprites de cuerpo completo con el atuendo/equipo ya aplicado. Registrarlos como variante compuesta de esa pose. No fingir modularidad.
+
+======================================================================
+9. VESTUARIOS POR CONTEXTO: HOGAR, ACADEMIA, TRABAJO Y AVENTURA
+======================================================================
+
+Crear perfiles de atuendo independientes. No usar un único conjunto para todos los lugares.
+
+Perfiles sugeridos:
+- HOGAR.
+- CASUAL/CIUDAD.
+- ACADEMIA.
+- TRABAJO.
+- FESTIVAL/EVENTO.
+- AVENTURA.
+- COMBATE.
+
+Comportamiento:
+- En casa, usar automáticamente el atuendo Hogar.
+- Al entrar en academia, usar el atuendo de Academia si está configurado.
+- Al trabajar, usar el atuendo de Trabajo si corresponde.
+- Al entrar en una expedición, usar el conjunto de Aventura.
+- Al iniciar combate, conservar el conjunto de Aventura y mostrar las armas/armaduras equipadas.
+- Al regresar de una aventura, restaurar el conjunto correspondiente al contexto de destino, normalmente Hogar o Ciudad.
+- El cambio de contexto no debe destruir ni sobrescribir la elección guardada de los demás perfiles.
+
+Cada perfil conserva:
+- prendas.
+- accesorios.
+- arma.
+- escudo.
+- armadura.
+- calzado.
+- variantes.
+- pose preferida, si corresponde.
+
+El jugador puede editar y guardar cada perfil desde la ventana de guardarropa.
+
+Respetar la etapa de vida. No permitir equipar objetos adultos en etapas menores.
+
+======================================================================
+10. VISTA PREVIA DE EQUIPO Y VESTUARIO
+======================================================================
+
+En la ventana de guardarropa/equipamiento, dividir el espacio horizontal en dos zonas:
+
+IZQUIERDA:
+- Nicol en tamaño suficientemente grande.
+- Renderizado real de la ropa/equipo seleccionado.
+- Pose elegible.
+- Perfil de atuendo actual.
+- No recortar cabeza, manos o calzado.
+
+DERECHA:
+- Categorías y slots.
+- Iconos ilustrados de los artículos.
+- Nombre.
+- Estadísticas.
+- Requisitos.
+- Compatibilidad.
+- Botón Equipar/Quitar.
+- Comparación de atributos al equipar.
+
+La vista previa debe actualizarse inmediatamente al seleccionar un item, antes de confirmar.
+
+Mostrar la diferencia entre:
+- Equipo actual.
+- Equipo que se está probando.
+- Estadísticas resultantes.
+- Compatibilidad visual.
+
+Si el jugador elige una espada, escudo o armadura, debe ver cómo se verá Nicol con ese equipo. No limitarse a mostrar el icono en una tarjeta.
+
+======================================================================
+11. IMÁGENES INDIVIDUALES PARA TODOS LOS OBJETOS
+======================================================================
+
+Problema actual observado: muchos ítems aparecen solo como texto y no tienen imagen de qué son.
+
+Resolverlo para:
+- Tiendas.
+- Inventario.
+- Botín de aventura.
+- Cofres.
+- Materiales.
+- Libros.
+- Regalos.
+- Consumibles.
+- Pociones.
+- Comida.
+- Herramientas.
+- Instrumentos.
+- Armas.
+- Armaduras.
+- Escudos.
+- Accesorios.
+- Objetos de misión.
+- Objetos raros.
+- Tesoros.
+- Insignias y medallas.
+
+Regla:
+Todo item visible en una lista debe tener un icono o ilustración local. No usar letras sueltas dentro de un círculo como sustituto definitivo. No usar emojis como arte final de inventario.
+
+Cada entrada en src/data/items.ts debe tener assetId/iconPath y metadata apropiada.
+
+Los iconos deben ser:
+- Cuadrados o con bounding box coherente.
+- Fondo transparente cuando sean objetos aislados.
+- Legibles a escala pequeña.
+- Estilo anime semi-realista pintado, consistente con Nicol.
+- Silueta y color diferenciados.
+- Sin texto, rótulo ni marca de agua.
+- Recorte centrado, con padding consistente.
+
+Para items similares se pueden producir variantes de una misma familia visual, pero cada item debe tener representación identificable. No repetir un único icono genérico de bolsa para todos.
+
+Integrar iconos en:
+- tarjetas de tienda.
+- inventario.
+- selección de objeto en batalla.
+- cofres y botín.
+- resumen de compra.
+- ventana de equipo.
+- recompensas de eventos.
+
+======================================================================
+12. RETRATOS DE COMERCIANTES Y NPC
+======================================================================
+
+Problema actual observado: algunos comerciantes muestran insignias con iniciales y no tienen rostro.
+
+Corregirlo.
+
+Cada comerciante de los ocho establecimientos debe tener:
+- Retrato individual.
+- Nombre.
+- Apariencia consistente.
+- Vestuario relacionado con su oficio.
+- Expresión neutral.
+- Expresión cordial/sonriente.
+- Expresión de conversación especial si es relevante.
+- Identidad persistente.
+
+Los NPC importantes existentes deben conservar sus retratos:
+- Mateo Navarro.
+- Clara Mendoza.
+- Profesora Elena Valdés.
+- Don Tomás Herrera.
+
+También deben crearse retratos para comerciantes/profesores ya mencionados en la versión actual:
+- Sofía Beltrán.
+- Maestro Ricardo Vega.
+- Lucía Morales.
+- Maestra Valeria Quiroga.
+
+Crear también retratos para nuevos comerciantes, maestros, rivales, personajes de aventura, jefes y personajes relevantes.
+
+No usar iniciales como resultado final para comerciantes recurrentes. Si la herramienta de generación visual no está disponible sin coste, crear un placeholder ilustrado original en SVG como solución temporal claramente marcada en el inventario, pero priorizar retratos reales antes de declarar la tienda completa.
+
+El retrato debe aparecer en:
+- Ventana de tienda.
+- Diálogo.
+- Mapa cuando el comerciante está visible.
+- Evento relacionado.
+- Ficha del personaje.
+
+======================================================================
+13. ICONOS DE ACCIÓN, OBJETOS Y BOTONES
+======================================================================
+
+Unificar el lenguaje visual:
+- Iconos de calendario.
+- Academia.
+- Trabajo.
+- Descanso.
+- Aventura.
+- Mapa.
+- Tienda.
+- Inventario.
+- Vestuario.
+- Combate.
+- Habilidades.
+- Magia.
+- Objetos.
+- Relaciones.
+- Festivales.
+- Competencias.
+
+Usar archivos gráficos locales SVG/PNG originales. Mantener tamaño, padding y contraste.
+
+Los botones deben conservar estados visuales:
+- Normal.
+- Hover.
+- Presionado.
+- Seleccionado.
+- Deshabilitado.
+
+No reemplazar iconos por emoji del sistema.
+
+======================================================================
+14. ESCENAS ANIMADAS DE ESTUDIO, TRABAJO Y ACTIVIDADES
+======================================================================
+
+ESTE REQUISITO ES OBLIGATORIO.
+
+En Princess Maker 2, al elegir una actividad se mostraba una pequeña escena ilustrada/animada durante la acción, con mensajes de resultado y cambios visibles de estadísticas. NICOL LIFE MAKER debe tener una experiencia equivalente de forma original.
+
+14.1. VENTANA DE ACTIVIDAD
+Cuando el jugador confirme una actividad del calendario, mostrar una ventana de ejecución dentro del juego horizontal.
+
+La ventana incluye:
+- Nombre de la actividad.
+- Lugar.
+- Sprite/ilustración de Nicol realizando la actividad.
+- Escenario pequeño o fondo contextual.
+- Barra o indicador de progreso.
+- Texto de acción.
+- Cambios de atributos visibles.
+- Resultado final.
+
+La ventana no debe ser una página vertical ni interrumpir el estado del juego.
+
+14.2. ESTUDIO
+Crear escenas para:
+- Leer/estudiar en escritorio.
+- Aula con profesor.
+- Biblioteca.
+- Práctica individual.
+- Examen.
+- Trabajo escrito.
+- Ciencia/laboratorio.
+- Arte, música y otras disciplinas.
+
+Animaciones:
+- Sentarse.
+- Abrir libro/cuaderno.
+- Leer.
+- Escribir.
+- Tomar notas.
+- Consultar al profesor.
+- Resolver ejercicio.
+- Mostrar satisfacción, cansancio, confusión o alegría.
+
+14.3. TRABAJO
+Crear escenas contextualizadas según trabajo:
+- Taller.
+- Comercio.
+- Cocina/posada.
+- Jardinería.
+- Biblioteca.
+- Clínica.
+- Artesanía.
+- Encargos y profesiones desbloqueadas.
+
+Animaciones:
+- Atender cliente.
+- Ordenar objetos.
+- Preparar productos.
+- Cocinar.
+- Escribir/registrar.
+- Cuidar plantas.
+- Transportar objetos apropiados.
+- Terminar tarea.
+
+14.4. OTRAS ACTIVIDADES
+Crear escenas para:
+- Entrenar.
+- Dibujar.
+- Tocar música.
+- Cocinar.
+- Descansar.
+- Socializar.
+- Explorar.
+- Competir.
+- Cuidar el hogar.
+- Investigar.
+
+Cada actividad debe usar el contexto apropiado y no repetir exactamente una misma animación para todo.
+
+14.5. RESULTADO Y PROBABILIDAD
+El resultado debe calcularse a partir de:
+- Atributos.
+- Habilidades.
+- Rango de maestría.
+- Energía.
+- Salud.
+- Estrés.
+- Preparación.
+- Dificultad.
+- Contexto.
+- Eventos modificadores.
+- Un componente aleatorio acotado y reproducible mediante el RNG del juego.
+
+Estados posibles:
+- Excelente.
+- Muy bueno.
+- Bueno.
+- Normal.
+- Irregular.
+- Fallido.
+- Interrumpido por cansancio o evento.
+
+No decidir éxito/fracaso únicamente con azar ni mostrar éxito garantizado.
+
+14.6. ANIMACIÓN DE NÚMEROS
+Durante la escena:
+- Mostrar valores anteriores.
+- Animar el conteo hacia valores nuevos.
+- Mostrar + o - en color y texto.
+- Mostrar progreso de experiencia.
+- Mostrar monedas ganadas/gastadas.
+- Mostrar variación de energía, estrés, salud y felicidad.
+- Mostrar rango/maestría si se produce ascenso.
+
+Ejemplo:
+Inteligencia 30 → 33 (+3)
+Disciplina 22 → 24 (+2)
+Energía 72 → 61 (-11)
+Estrés 10 → 13 (+3)
+
+Estos valores son ilustrativos. El motor debe calcular los resultados reales.
+
+14.7. DURACIÓN Y CONTROL
+- La escena debe durar lo suficiente para entender lo ocurrido, sin convertir cada acción en una espera tediosa.
+- Añadir botón “Continuar”.
+- Añadir posibilidad de acelerar/omitir la animación, sin omitir el resultado.
+- Respetar la preferencia de movimiento reducido.
+- La animación no debe aplicar los efectos dos veces.
+- Los cambios se aplican una sola vez y quedan persistidos con el flujo de juego actual.
+
+14.8. ASSETS
+Crear recursos específicos de actividad:
+- Pose/sprite de Nicol.
+- Objetos de interacción (libros, lápices, herramientas, utensilios, instrumentos).
+- Fondos/vignettes.
+- Frames de animación o estados.
+- Retrato/expresión de resultado.
+
+Si no hay sprite animado completo, usar una secuencia breve de estados con transiciones CSS locales y objetos separados; no dejar una imagen inmóvil con una barra falsa como única representación.
+
+======================================================================
+15. CONSISTENCIA ARTÍSTICA Y PRODUCCIÓN AUTÓNOMA
+======================================================================
+
+Mantener la dirección artística ya definida en docs/ART_BIBLE.md.
+
+Para todos los assets:
+- Anime moderno semi-realista.
+- Líneas limpias.
+- Sombreado suave.
+- Detalle suficiente.
+- Paleta coherente.
+- Acabado cuidado.
+- Personajes y criaturas con siluetas claras.
+- Fondos pintados con perspectiva.
+- Iconos ilustrados con volumen y lectura clara.
+- Transparencia alfa real en assets aislados.
+
+No cambiar a pixel art como estilo general.
+La inspiración GBA se utiliza para cámara, navegación, mapas por casillas y flujo de combate, no para sustituir el estilo artístico actual.
+
+15.1. GENERACIÓN NATIVA DE IMÁGENES
+Utilizar herramientas nativas de generación de imágenes integradas en AI Studio Build únicamente cuando la sesión y el plan confirmen que están incluidas en la cuota disponible y no generen gasto adicional.
+
+PROHIBIDO:
+- Llamar Imagen/Gemini/Nano Banana API desde la app.
+- Crear endpoints de generación de imágenes.
+- Solicitar API keys.
+- Activar facturación.
+- Consumir créditos externos.
+- Descargar imágenes protegidas de los juegos de referencia.
+
+Si Build Mode no tiene una herramienta de generación visual incluida sin coste en esa sesión:
+- No fingir que generó assets.
+- Crear SVG originales locales para iconos/UI simples cuando sea razonable.
+- Dejar los assets pictóricos complejos como tareas registradas en el inventario.
+- Continuar la implementación del motor con placeholders identificados.
+
+15.2. PRODUCCIÓN POR LOTES
+Priorizar lotes en este orden:
+A. Iconos de todos los items existentes.
+B. Retratos de todos los comerciantes y NPC recurrentes.
+C. Sprites top-down direccionales de Nicol y compañeros.
+D. Enemigos top-down de mapa.
+E. Ilustraciones de combate de enemigos.
+F. Mapas/tilesets de cuatro regiones.
+G. Sprites y poses de equipo/armas/armaduras.
+H. Escenas animadas de estudio y trabajo.
+I. Animaciones adicionales y enemigos/jefes nuevos.
+
+No crear una única infografía con todos los assets. Cada recurso debe poder ser encontrado y utilizado por el código.
+
+======================================================================
+16. MANIFEST E INVENTARIO DE ASSETS
+======================================================================
+
+Actualizar public/assets/asset-manifest.json y docs/ASSET_INVENTORY.md.
+
+Cada asset debe tener:
+- id estable.
+- path.
+- category.
+- description.
+- width.
+- height.
+- format.
+- alpha/transparency.
+- stage (child/teen/adult/all/none).
+- characterId.
+- poseId.
+- direction.
+- animationState.
+- equipmentSlot.
+- anchor data.
+- mapId/regionId.
+- enemyId/NpcId/itemId según corresponda.
+- usage.
+- status: integrated, reference, placeholder, pending.
+
+No poner en el manifest una ruta que no exista.
+No contar una hoja compuesta como veinte PNG independientes si no fueron efectivamente separados.
+No registrar recursos duplicados con IDs diferentes.
+
+======================================================================
+17. DATOS Y LÓGICA: EXTENSIONES SUGERIDAS
+======================================================================
+
+Adaptar nombres al código existente, no duplicar estructuras.
+
+Map data:
+- AdventureMap
+- TileLayer
+- CollisionLayer
+- MapEntity
+- EnemySpawn
+- PatrolRoute
+- ChestState
+- MapProgress
+- FogOfWarState
+
+Entity AI:
+- EnemyWorldState
+- DetectionRadius
+- PatrolRoute
+- LastKnownPlayerPosition
+- Path
+- AggroState
+- EncounterLink
+
+Battle:
+- BattleEncounter
+- BattleParty
+- BattleEnemy
+- TurnOrder
+- BattleAction
+- Target
+- StatusEffect
+- BattleResult
+
+Equipment:
+- EquipmentSlot
+- EquipmentLoadout
+- ContextOutfit
+- SpriteAnchor
+- LayerAsset
+- PoseCompatibility
+- PreviewState
+
+Items:
+- ItemVisual
+- IconPath
+- EquipmentData
+- UseEffect
+- ShopAvailability
+
+Activity:
+- ActivityScene
+- ActivityAnimationState
+- ActivityCheck
+- ActivityOutcome
+- StatDelta
+- RewardDelta
+
+Save schema:
+- Mantener el servicio y formato actual.
+- Añadir campos nuevos con migraciones.
+- Persistir posición del mapa, enemigos, cofres, niebla, equipo, loadouts, objetos, compañeros y progreso.
+- Persistir resultados de actividades para impedir doble aplicación.
+
+======================================================================
+18. INTERFAZ DE AVENTURA Y COMBATE
+======================================================================
+
+Mantener el juego horizontal fijo y las ventanas ya implementadas.
+
+18.1. EXPLORACIÓN
+- Mapa en zona central amplia.
+- Panel compacto de equipo/estado.
+- Mini mapa.
+- Pad de movimiento en móvil.
+- Acciones contextuales en franja inferior.
+- Botón para inventario y menú.
+- Objetivos/ubicación actual.
+- Ningún scroll del documento.
+
+18.2. BATALLA
+- Fondo de batalla.
+- Nicol y compañeros claramente visibles.
+- Enemigos grandes y visibles.
+- Barras de PV/PM.
+- Turno actual.
+- Orden de acción.
+- Comandos.
+- Selección de objetivos.
+- Mensajes de combate.
+
+18.3. INVENTARIO Y EQUIPO
+- Iconos de objetos obligatorios.
+- Paginación/categorías.
+- No usar listas interminables.
+- Ventana de descripción.
+- Vista previa del equipo puesto.
+- Comparación de estadísticas.
+
+18.4. NPC Y TIENDAS
+- Retrato visible.
+- Nombre y diálogo.
+- Catálogo visual.
+- Botones de compra/venta.
+- Imagen real de cada item.
+
+18.5. ACTIVIDADES
+- Ventana de ejecución con escena animada.
+- Resultado y estadísticas.
+- Botón de continuar.
+
+======================================================================
+19. AUDIO Y AMBIENTACIÓN EN AVENTURAS Y COMBATES
+======================================================================
+
+Conservar AudioService local y el audio ya existente.
+
+Añadir:
+- Música local de mapa exterior.
+- Música de bosque.
+- Música de cueva.
+- Música de mazmorra.
+- Música de combate.
+- Música de jefe.
+- Música de victoria.
+- Música de derrota/retirada.
+- Efectos de pasos.
+- Recolección de objetos.
+- Apertura de cofres.
+- Detección de enemigo.
+- Golpes.
+- Magia.
+- Defensa.
+- Menú.
+- Cambios de escena.
+
+El audio no debe depender de APIs externas facturables. Usar recursos locales importados, música procedural Web Audio y sonidos incluidos en el proyecto. El audio debe activarse tras el primer gesto real del usuario si el navegador bloquea autoplay.
+
+No dejar la aventura completamente silenciosa por defecto.
+
+======================================================================
+20. PRUEBAS Y CRITERIOS DE ACEPTACIÓN
+======================================================================
+
+20.1. MAPA
+- Nicol aparece en una posición válida.
+- Movimiento arriba/abajo/izquierda/derecha.
+- Bloqueo de obstáculos.
+- Entradas/salidas.
+- Mini mapa.
+- Niebla de guerra.
+- Colección de objetos.
+- Compañeros siguen correctamente.
+- No hay saltos ni teletransportes anómalos.
+
+20.2. ENEMIGOS
+- Enemigo aparece en punto válido definido.
+- Patrulla.
+- Detecta.
+- Persigue usando ruta válida.
+- Respeta obstáculos.
+- Pierde objetivo y busca.
+- Contacto dispara combate una sola vez.
+- No hay encuentro aleatorio invisible.
+- No se duplica enemigo al recargar.
+- Enemigo derrotado no reaparece sin regla explícita.
+
+20.3. BATALLA
+- Transición al combate.
+- Sprite enemigo correcto.
+- Nicol/aliados correctos.
+- Comandos producen efectos.
+- Turnos ordenados.
+- PV/PM.
+- Victoria.
+- Derrota.
+- Escape.
+- Recompensas.
+- Regreso al mapa con estado correcto.
+
+20.4. EQUIPO
+- Cada item tiene imagen.
+- Cada comerciante tiene retrato.
+- Equipar arma y ver arma en Nicol.
+- Equipar armadura y verla correctamente.
+- Accesorio en anclaje correcto.
+- Cambiar pose y verificar alineación.
+- Cambiar contexto Hogar/Aventura y restaurar loadout correcto.
+- No mezclar etapas de vida.
+- No deformar ni superponer objetos flotantes.
+
+20.5. ACTIVIDADES
+- Seleccionar estudio.
+- Ver escena animada.
+- Procesar resultado una sola vez.
+- Ver valores anteriores/nuevos.
+- Seleccionar trabajo.
+- Ver escena adecuada.
+- Ver ingresos/gastos.
+- Ver experiencia y bienestar.
+- Omitir animación sin perder resultados.
+- Recargar sin duplicar efectos.
+
+20.6. REGRESIÓN
+- Build.
+- TypeScript.
+- Tests existentes.
+- Tests nuevos.
+- Probar desktop y móvil horizontal.
+- Probar persistencia.
+- Probar audio.
+- Revisar consola.
+- Revisar errores visuales.
+- Verificar todos los asset paths.
+
+======================================================================
+21. ORDEN DE IMPLEMENTACIÓN RECOMENDADO
+======================================================================
+
+FASE 1 — CORRECCIONES VISUALES INMEDIATAS:
+1. Iconos individuales para todos los items existentes.
+2. Retratos faltantes de comerciantes/NPC.
+3. Corregir anclajes de lazos, insignias, broches y accesorios.
+4. Vista previa real de armas, armaduras y accesorios.
+5. Perfiles de vestuario por contexto: Hogar, Academia, Trabajo, Aventura y Combate.
+6. Escenas de actividad animadas para estudio y trabajo, con cambios numéricos visibles.
+
+FASE 2 — EXPLORACIÓN TOP-DOWN:
+1. Sistema tilemap/casillas.
+2. Movimiento de Nicol.
+3. Sprites direccionales top-down.
+4. Colisiones.
+5. Mini mapa y niebla de guerra.
+6. Compañeros seguidores.
+7. Objetos y cofres.
+
+FASE 3 — ENEMIGOS Y COMBATE:
+1. Enemigos visibles.
+2. Patrullas.
+3. Detección.
+4. Persecución.
+5. Contacto y transición.
+6. Pantalla de combate anime por turnos.
+7. Recompensas y persistencia.
+
+FASE 4 — EXPANSIÓN VISUAL:
+1. Tilesets/mapas completos para las regiones.
+2. Bestiario y jefes.
+3. Nuevos personajes.
+4. Animaciones de combate.
+5. Nuevos fondos y ambientes.
+
+No detener una fase por falta de assets. Dejar placeholders claros y continuar con lógica verificable. Pero no declarar terminado un recurso visual que no exista.
+
+======================================================================
+22. LIBERTAD CREATIVA Y LÍMITES
+======================================================================
+
+Se autoriza al agente a crear:
+- Nuevos monstruos.
+- Nuevos jefes.
+- Nuevos NPC.
+- Comerciantes.
+- Profesores.
+- Rivales.
+- Compañeros de aventura.
+- Mapas, regiones y mazmorras.
+- Tesoros y objetos.
+- Armas, escudos y armaduras.
+- Poses de Nicol.
+- Atuendos por contexto.
+- Animaciones.
+- Escenas de actividades.
+- Eventos y misiones.
+- Sonidos y música local.
+
+La creación debe respetar:
+- Identidad de Nicol.
+- Estilo visual del proyecto.
+- Continuidad por etapa de vida.
+- Compatibilidad técnica.
+- No duplicación.
+- Adecuación de contenido a la edad.
+- Restricción de no usar APIs facturables.
+
+La libertad creativa no implica inventar que un recurso está creado cuando no existe. Debe registrarse cada archivo real y probarse su integración.
+
+======================================================================
+23. INFORME FINAL OBLIGATORIO
+======================================================================
+
+Al finalizar esta actualización, informar:
+- Qué archivos fueron modificados.
+- Qué motores se conservaron.
+- Cómo funciona el movimiento por casillas.
+- Cómo funciona la IA de enemigos.
+- Qué mapas se implementaron.
+- Qué criaturas se generaron y dónde se usan.
+- Cómo se inicia el combate.
+- Cómo funciona el combate por turnos.
+- Qué items ya tienen imagen.
+- Qué comerciantes/NPC ya tienen retrato.
+- Qué armas/armaduras se ven realmente en Nicol.
+- Qué perfiles de atuendo funcionan.
+- Qué actividades tienen escenas animadas.
+- Qué valores numéricos se muestran durante los resultados.
+- Qué audio se integró.
+- Build/test results.
+- Bugs pendientes.
+- Assets pendientes.
+
+Diferenciar claramente:
+- Implementado y probado.
+- Implementado pero no probado completamente.
+- Recurso generado pero aún no integrado.
+- Pendiente por falta de herramienta/cuota gratuita.
+
+======================================================================
+24. INSTRUCCIÓN FINAL
+======================================================================
+
+Actualizar el NICOL LIFE MAKER existente, no crear otro.
+
+Prioridad absoluta:
+- Exploración top-down recorrible como experiencia de aventura clásica.
+- Enemigos visibles que patrullan y persiguen.
+- Combate por turnos al entrar en contacto.
+- Enemigos ilustrados en el mismo estilo anime del juego.
+- Items con ilustraciones.
+- Comerciantes con retratos.
+- Equipamiento visible y correctamente anclado.
+- Atuendos distintos según contexto.
+- Escenas animadas de estudio, trabajo y actividades con resultados estadísticos visibles.
+
+Conservar:
+- Interfaz horizontal y ventanas.
+- Calendario y motores actuales.
+- Academias, tiendas, festivales y finales.
+- Audio local.
+- Persistencia ya implementada.
+
+No añadir Memory Card nueva.
+No introducir APIs externas facturables.
+No usar assets protegidos de Pokémon o Golden Sun.
+No convertir el arte principal a pixel art.
+No limitarse a agregar botones: implementar la lógica real, los recursos visuales y las pruebas.
+
+Toda la interfaz, tutoriales, comandos, mapas, diálogos, mensajes de batalla y resultados deben estar en español.
+
+FIN DE LA ACTUALIZACIÓN v2.1.

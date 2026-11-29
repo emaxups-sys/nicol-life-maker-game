@@ -1,0 +1,113 @@
+{
+  "policy": "AUDIO_LOCAL_ONLY",
+  "externalApiCalls": false,
+  "defaultVolumes": {
+    "musicVolume": 0.28,
+    "ambientVolume": 0.32,
+    "sfxVolume": 0.55,
+    "muted": false,
+    "musicEnabled": true,
+    "ambientEnabled": true
+  },
+  "tracks": [
+    {
+      "id": "bgm_menu",
+      "scene": "menu",
+      "title": "Alba sobre Valverde (Menú Principal)",
+      "mood": "Cálido, luminoso y nostálgico",
+      "bpm": 78,
+      "source": "Sintetizador local Web Audio multicapa (acordes, arpa, melodía y bajo suave)",
+      "loopable": true
+    },
+    {
+      "id": "bgm_hogar",
+      "scene": "hogar",
+      "title": "Mañana en el Hogar de los Navarro",
+      "mood": "Acogedor, sereno y familiar",
+      "bpm": 82,
+      "source": "Sintetizador local Web Audio multicapa + ambiente hogareño",
+      "loopable": true
+    },
+    {
+      "id": "bgm_academia",
+      "scene": "academia",
+      "title": "Cuadernos y Tinta (Academia)",
+      "mood": "Curioso, ordenado e inspirador",
+      "bpm": 96,
+      "source": "Sintetizador local Web Audio multicapa (clave suave, pizzicato y pad)",
+      "loopable": true
+    },
+    {
+      "id": "bgm_ciudad",
+      "scene": "ciudad",
+      "title": "Paseo por Valverde del Alba",
+      "mood": "Alegre, cotidiano y soleado",
+      "bpm": 102,
+      "source": "Sintetizador local Web Audio multicapa + brisa de plaza",
+      "loopable": true
+    },
+    {
+      "id": "bgm_tienda",
+      "scene": "tienda",
+      "title": "Campanilla de la Calle Comercial",
+      "mood": "Pintoresco, ligero y amable",
+      "bpm": 106,
+      "source": "Sintetizador local Web Audio multicapa",
+      "loopable": true
+    },
+    {
+      "id": "bgm_parque",
+      "scene": "parque",
+      "title": "Brisa entre los Cerezos",
+      "mood": "Relajante, natural y aéreo",
+      "bpm": 74,
+      "source": "Sintetizador local Web Audio multicapa + ambiente natural",
+      "loopable": true
+    },
+    {
+      "id": "bgm_exploracion",
+      "scene": "exploracion",
+      "title": "Senderos del Bosque de las Luciérnagas",
+      "mood": "Misterioso, aventurero y sereno",
+      "bpm": 92,
+      "source": "Sintetizador local Web Audio multicapa + ambiente silvestre",
+      "loopable": true
+    },
+    {
+      "id": "bgm_combate",
+      "scene": "combate",
+      "title": "Coraje del Alba (Combate por Turnos)",
+      "mood": "Dinámico, heroico y rítmico",
+      "bpm": 124,
+      "source": "Sintetizador local Web Audio multicapa con pulso percusivo ligero",
+      "loopable": true
+    },
+    {
+      "id": "bgm_torneo",
+      "scene": "torneo",
+      "title": "Dojo y Espíritu Deportivo",
+      "mood": "Determinado y vibrante",
+      "bpm": 114,
+      "source": "Sintetizador local Web Audio multicapa",
+      "loopable": true
+    },
+    {
+      "id": "bgm_festival",
+      "scene": "festival",
+      "title": "Celebración Estacional de Valverde",
+      "mood": "Festivo, melódico y brillante",
+      "bpm": 110,
+      "source": "Sintetizador local Web Audio multicapa con campanas suaves",
+      "loopable": true
+    },
+    {
+      "id": "bgm_epilogo",
+      "scene": "epilogo",
+      "title": "Crónica de una Vida (Epílogo)",
+      "mood": "Emotivo, solemne y esperanzador",
+      "bpm": 70,
+      "source": "Sintetizador local Web Audio multicapa",
+      "loopable": true
+    }
+  ]
+}

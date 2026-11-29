@@ -1,0 +1,168 @@
+{
+  "project": "NICOL LIFE MAKER",
+  "version": "2.2.0",
+  "generatedAt": "2026-11-28",
+  "audioPolicy": "LOCAL_ONLY_NO_PAID_API",
+  "nicolSprites": {
+    "child": [
+      "/assets/characters/nicol/child/nicol_child_neutral.png",
+      "/assets/characters/nicol/child/nicol_child_saludo.png",
+      "/assets/characters/nicol/child/nicol_child_timida.png",
+      "/assets/characters/nicol/child/nicol_child_pensativa.png",
+      "/assets/characters/nicol/child/nicol_child_leyendo.png",
+      "/assets/characters/nicol/child/nicol_child_dibujando.png",
+      "/assets/characters/nicol/child/nicol_child_sueno.png",
+      "/assets/characters/nicol/child/nicol_child_enojada.png",
+      "/assets/characters/nicol/child/nicol_child_casual_rosa.png",
+      "/assets/characters/nicol/child/nicol_child_alegre_violeta.png",
+      "/assets/characters/nicol/child/nicol_child_timida_corazon.png",
+      "/assets/characters/nicol/child/nicol_child_curiosa_azul.png",
+      "/assets/characters/nicol/child/nicol_child_lectura_amarillo.png",
+      "/assets/characters/nicol/child/nicol_child_dibujo_verde.png",
+      "/assets/characters/nicol/child/nicol_child_pijama_gatito.png",
+      "/assets/characters/nicol/child/nicol_child_deportiva_enojo.png"
+    ],
+    "topDownWalkChild": {
+      "originalSheet": "/assets/characters/nicol/topdown/nicol_child_walk_sheet.png",
+      "alignedRuntimeSheet": "/assets/characters/nicol/topdown/nicol_child_walk_aligned.png",
+      "dimensions": { "width": 1536, "height": 1024, "columns": 6, "rows": 4, "cellWidth": 256, "cellHeight": 256, "totalFrames": 24 },
+      "alphaChannel": true,
+      "defaultFps": 9,
+      "rows": {
+        "down": [
+          "/assets/characters/nicol/topdown/walk_down_0.png",
+          "/assets/characters/nicol/topdown/walk_down_1.png",
+          "/assets/characters/nicol/topdown/walk_down_2.png",
+          "/assets/characters/nicol/topdown/walk_down_3.png",
+          "/assets/characters/nicol/topdown/walk_down_4.png",
+          "/assets/characters/nicol/topdown/walk_down_5.png"
+        ],
+        "left": [
+          "/assets/characters/nicol/topdown/walk_left_0.png",
+          "/assets/characters/nicol/topdown/walk_left_1.png",
+          "/assets/characters/nicol/topdown/walk_left_2.png",
+          "/assets/characters/nicol/topdown/walk_left_3.png",
+          "/assets/characters/nicol/topdown/walk_left_4.png",
+          "/assets/characters/nicol/topdown/walk_left_5.png"
+        ],
+        "right": [
+          "/assets/characters/nicol/topdown/walk_right_0.png",
+          "/assets/characters/nicol/topdown/walk_right_1.png",
+          "/assets/characters/nicol/topdown/walk_right_2.png",
+          "/assets/characters/nicol/topdown/walk_right_3.png",
+          "/assets/characters/nicol/topdown/walk_right_4.png",
+          "/assets/characters/nicol/topdown/walk_right_5.png"
+        ],
+        "up": [
+          "/assets/characters/nicol/topdown/walk_up_0.png",
+          "/assets/characters/nicol/topdown/walk_up_1.png",
+          "/assets/characters/nicol/topdown/walk_up_2.png",
+          "/assets/characters/nicol/topdown/walk_up_3.png",
+          "/assets/characters/nicol/topdown/walk_up_4.png",
+          "/assets/characters/nicol/topdown/walk_up_5.png"
+        ]
+      }
+    },
+    "teen": [
+      "/assets/characters/nicol/teen/nicol_teen_ninez_escolar.png",
+      "/assets/characters/nicol/teen/nicol_teen_preadolescente.png",
+      "/assets/characters/nicol/teen/nicol_teen_adolescente.png"
+    ],
+    "adult": [
+      "/assets/characters/nicol/adult/nicol_adult_escritorio.png",
+      "/assets/characters/nicol/adult/nicol_adult_leyendo.png",
+      "/assets/characters/nicol/adult/nicol_adult_anotando.png",
+      "/assets/characters/nicol/adult/nicol_adult_jardineria.png",
+      "/assets/characters/nicol/adult/nicol_adult_cafe.png",
+      "/assets/characters/nicol/adult/nicol_adult_compras.png",
+      "/assets/characters/nicol/adult/nicol_adult_telefono.png",
+      "/assets/characters/nicol/adult/nicol_adult_descanso.png",
+      "/assets/characters/nicol/adult/nicol_adult_calendario.png",
+      "/assets/characters/nicol/adult/nicol_adult_celebrando.png"
+    ]
+  },
+  "npcPortraits": {
+    "mateo": "/assets/characters/npcs/npc_mateo_navarro.jpg",
+    "clara": "/assets/characters/npcs/npc_clara_mendoza.jpg",
+    "elena": "/assets/characters/npcs/npc_elena_valdes.jpg",
+    "tomas": "/assets/characters/npcs/npc_tomas_herrera.jpg",
+    "sofia_boutique": "/assets/characters/npcs/npc_sofia_beltran.jpg",
+    "ricardo_armero": "/assets/characters/npcs/npc_ricardo_vega.jpg",
+    "lucia_herborista": "/assets/characters/npcs/npc_lucia_morales.jpg",
+    "valeria_artesana": "/assets/characters/npcs/npc_valeria_quiroga.jpg",
+    "carmen_posada": "/assets/characters/npcs/npc_carmen_posada.jpg",
+    "dr_salas": "/assets/characters/npcs/npc_dr_salas.jpg"
+  },
+  "enemyBattleSprites": {
+    "brote_luci": "/assets/enemies/enemy_brote_luci.svg",
+    "fuego_fatuo": "/assets/enemies/enemy_fuego_fatuo.svg",
+    "guardian_musgo": "/assets/enemies/enemy_guardian_musgo.svg",
+    "ondina_bruma": "/assets/enemies/enemy_ondina_bruma.svg",
+    "sirena_eco": "/assets/enemies/enemy_sirena_eco.svg",
+    "escorpion_cuarzo": "/assets/enemies/enemy_escorpion_cuarzo.svg",
+    "coloso_ambar": "/assets/enemies/enemy_coloso_ambar.svg",
+    "lobo_escarcha": "/assets/enemies/enemy_lobo_escarcha.svg",
+    "espiritu_aurora": "/assets/enemies/enemy_espiritu_aurora.svg"
+  },
+  "itemIcons": [
+    "/assets/items/item_merienda_frutas.svg",
+    "/assets/items/item_infusion_lavanda.svg",
+    "/assets/items/item_tonico_herbal.svg",
+    "/assets/items/item_elixir_luciernaga.svg",
+    "/assets/items/item_pastel_cerezo.svg",
+    "/assets/items/item_libro_fabulas.svg",
+    "/assets/items/item_cuaderno_acuarela.svg",
+    "/assets/items/item_manual_aritm.svg",
+    "/assets/items/item_tratado_etiqueta.svg",
+    "/assets/items/item_enciclopedia_alba.svg",
+    "/assets/items/item_flor_hortensia.svg",
+    "/assets/items/item_caja_bombones.svg",
+    "/assets/items/item_bufanda_tejida.svg",
+    "/assets/items/item_baston_roble.svg",
+    "/assets/items/item_varita_cristal.svg",
+    "/assets/items/item_espada_ligera.svg",
+    "/assets/items/item_escudo_roble.svg",
+    "/assets/items/item_escudo_aurora.svg",
+    "/assets/items/item_capa_exploradora.svg",
+    "/assets/items/item_coraza_plata.svg",
+    "/assets/items/item_cristal_alba.svg",
+    "/assets/items/item_vestido_primavera.svg",
+    "/assets/items/item_uniforme_estelar.svg",
+    "/assets/items/item_conjunto_ejecutivo.svg",
+    "/assets/items/item_acc_lazo_dorado.svg",
+    "/assets/items/item_acc_corona_flores.svg",
+    "/assets/items/item_acc_gafas_estudio.svg",
+    "/assets/items/item_acc_bufanda_otono.svg",
+    "/assets/items/item_acc_colgante_alba.svg",
+    "/assets/items/item_acc_broche_academia.svg"
+  ],
+  "backgrounds": [
+    "/assets/backgrounds/bg_dormitorio.png",
+    "/assets/backgrounds/bg_sala.png",
+    "/assets/backgrounds/bg_cocina.png",
+    "/assets/backgrounds/bg_jardin.png",
+    "/assets/backgrounds/bg_aula.png",
+    "/assets/backgrounds/bg_biblioteca.png",
+    "/assets/backgrounds/bg_laboratorio.png",
+    "/assets/backgrounds/bg_taller_arte.png",
+    "/assets/backgrounds/bg_gimnasio.png",
+    "/assets/backgrounds/bg_cafeteria.png",
+    "/assets/backgrounds/bg_plaza.png",
+    "/assets/backgrounds/bg_parque.png",
+    "/assets/backgrounds/bg_calle_comercial.png",
+    "/assets/backgrounds/bg_calle_noche.png",
+    "/assets/backgrounds/bg_festival.png",
+    "/assets/backgrounds/bg_primavera.png",
+    "/assets/backgrounds/bg_festival_verano.png",
+    "/assets/backgrounds/bg_playa.png",
+    "/assets/backgrounds/bg_invierno.png",
+    "/assets/backgrounds/bg_bosque_luciernagas.jpg"
+  ],
+  "maps": [
+    "/assets/maps/map_valverde_alba.jpg"
+  ],
+  "uiFrames": [
+    "/assets/ui/frame_ornate.svg",
+    "/assets/ui/frame_dialog.svg"
+  ]
+}

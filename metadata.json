@@ -1,0 +1,6 @@
+{
+  "name": "NICOL LIFE MAKER",
+  "description": "Simulador de vida, crianza, calendario mensual de tres períodos, formación, economía, diálogos y progresión vital protagonizado por Nicol.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
